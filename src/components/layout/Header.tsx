@@ -7,6 +7,7 @@ import Image from "next/image";
 export function Header() {
   const [isHovered, setIsHovered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isLogoArrived, setIsLogoArrived] = useState(false);
 
   // Track scroll position to determine if we've left the hero section
   useEffect(() => {
@@ -15,12 +16,22 @@ export function Header() {
       setIsScrolled(window.scrollY > 50); 
     };
 
+    const handleLogoArrived = () => {
+      setIsLogoArrived(true);
+    };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("logo-arrived", handleLogoArrived);
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("logo-arrived", handleLogoArrived);
+    };
   }, []);
 
-  // The header is expanded if we are at the top of the page OR if it's being hovered
-  const isExpanded = !isScrolled || isHovered;
+  // The header is forced collapsed until the loading logo arrives.
+  // After that, it expands if we are at the top of the page OR if it's being hovered.
+  const isExpanded = isLogoArrived && (!isScrolled || isHovered);
 
   return (
     <header
@@ -36,12 +47,13 @@ export function Header() {
         className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110"
       >
         <Image
+          id="header-logo"
           src="/logo.jpg"
           alt="Logo"
           width={24}
           height={24}
           priority
-          className="h-7 w-7 object-contain"
+          className="h-7 w-7 object-contain opacity-0"
         />
       </Link>
 
@@ -63,12 +75,11 @@ export function Header() {
           ))}
         </div>
 
-        {/* CTA Button */}
         <Link
           href="/#contact"
           className="shrink-0 whitespace-nowrap rounded-full bg-zinc-900 px-5 py-2.5 text-base font-bold text-white transition-transform hover:scale-105"
         >
-          Let's Talk
+          Let&apos;s Talk
         </Link>
       </nav>
     </header>
