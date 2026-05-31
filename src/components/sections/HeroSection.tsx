@@ -45,7 +45,7 @@ export function HeroSection() {
   return (
     <section 
       ref={container} 
-      className="relative w-full h-[100svh] flex flex-col items-center justify-center bg-white overflow-hidden selection:bg-zinc-900 selection:text-white"
+      className="relative w-full h-[100svh] flex flex-col items-center justify-center bg-transparent overflow-hidden selection:bg-zinc-900 selection:text-white"
     >
       {/* Faded architectural grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#f4f4f5_1px,transparent_1px),linear-gradient(to_bottom,#f4f4f5_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
