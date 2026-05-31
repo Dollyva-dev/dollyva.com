@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   description: "Ideas deserve better than ordinary.",
 };
 
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -32,15 +34,17 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-transparent">
-        <Scene3D />
-        <LoadingScreen />
-        {/* Changed bg-zinc-50 to bg-transparent so the 3D scene is visible underneath */}
-        <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-10">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+      <body className="min-h-full flex flex-col bg-transparent overflow-x-hidden">
+        <SmoothScroll>
+          <Scene3D />
+          <LoadingScreen />
+          {/* Changed bg-zinc-50 to bg-transparent so the 3D scene is visible underneath */}
+          <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-10 overflow-x-hidden">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </SmoothScroll>
       </body>
     </html>
   );
