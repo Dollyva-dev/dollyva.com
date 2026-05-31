@@ -15,12 +15,12 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section className="w-full bg-zinc-50 dark:bg-black">
+    <section className="w-full bg-zinc-50">
       <div className="mx-auto w-full max-w-5xl px-6 py-20 sm:py-24">
-        <h1 className="text-3xl font-semibold tracking-tight text-black dark:text-white sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-black sm:text-4xl">
           Services
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600">
           What I can help you with. Replace these with your real offerings and pricing/process.
         </p>
 
@@ -28,10 +28,10 @@ export function ServicesSection() {
           {services.map((service) => (
             <div
               key={service.title}
-              className="rounded-2xl border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-black"
+              className="rounded-2xl border border-black/10 bg-white p-6"
             >
-              <h2 className="text-base font-semibold text-black dark:text-white">{service.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{service.description}</p>
+              <h2 className="text-base font-semibold text-black">{service.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-zinc-600">{service.description}</p>
             </div>
           ))}
         </div>
