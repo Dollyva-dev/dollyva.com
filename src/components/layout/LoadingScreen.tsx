@@ -49,10 +49,11 @@ export function LoadingScreen() {
     });
 
     // 2. Fill the letters (acts as loading bar, keeping user waiting)
-    // This starts immediately after the logo finishes scaling up.
+    // Overlap slightly with the logo animation and use a faster start ease to remove perceived delay
     tl.fromTo(textFillRef.current, 
       { clipPath: "inset(0% 100% 0% 0%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "power1.inOut" }
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "power1.out" },
+      "-=0.3"
     );
 
     // 3. Rest (pause briefly after filling)
