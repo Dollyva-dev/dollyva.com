@@ -9,7 +9,11 @@ export function HeroSection() {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      // Pause timeline initially
+      const tl = gsap.timeline({ 
+        defaults: { ease: "power4.out" },
+        paused: true
+      });
 
       tl.fromTo(
         ".hero-text",
@@ -22,6 +26,18 @@ export function HeroSection() {
         { y: 0, opacity: 1, duration: 0.8 },
         "-=0.8"
       );
+
+      // Play when loading is done
+      const handleAppLoaded = () => {
+        tl.play();
+      };
+      
+      window.addEventListener("app-loaded", handleAppLoaded);
+      
+      // Cleanup
+      return () => {
+        window.removeEventListener("app-loaded", handleAppLoaded);
+      };
     },
     { scope: container }
   );
