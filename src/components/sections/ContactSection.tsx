@@ -1,7 +1,7 @@
 export function ContactSection() {
   return (
-    <section id="contact" className="w-full bg-white">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+    <section id="contact" className="w-full bg-transparent">
+      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
         <h2 className="text-2xl font-semibold tracking-tight text-black">Contact</h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600">
           Replace this block with your real contact details or a form.

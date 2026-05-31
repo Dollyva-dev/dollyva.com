@@ -15,7 +15,7 @@ const projects = [
 
 export function PortfolioSection() {
   return (
-    <section className="w-full bg-white">
+    <section className="w-full bg-transparent">
       <div className="mx-auto w-full max-w-5xl px-6 py-20 sm:py-24">
         <h1 className="text-3xl font-semibold tracking-tight text-black sm:text-4xl">
           Portfolio

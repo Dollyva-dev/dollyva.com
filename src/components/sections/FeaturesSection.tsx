@@ -15,8 +15,8 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="w-full bg-zinc-50">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+    <section id="features" className="w-full bg-transparent">
+      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
         <h2 className="text-2xl font-semibold tracking-tight text-black">Features</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {features.map((feature) => (
