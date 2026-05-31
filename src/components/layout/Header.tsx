@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function Header() {
   const [isHovered, setIsHovered] = useState(false);
@@ -34,7 +35,14 @@ export function Header() {
         href="/#top"
         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110"
       >
-        <span className="h-6 w-6 rounded-full bg-gradient-to-tr from-indigo-500 to-fuchsia-500 shadow-sm" />
+        <Image
+          src="/logo.jpg"
+          alt="Logo"
+          width={24}
+          height={24}
+          priority
+          className="h-6 w-6 object-contain"
+        />
       </Link>
 
       {/* Navigation - Fades in when expanded */}
