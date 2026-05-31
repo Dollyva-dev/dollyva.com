@@ -31,7 +31,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <div id="top" className="flex min-h-full flex-col bg-zinc-50 font-sans dark:bg-black">
+        <div id="top" className="flex min-h-full flex-col bg-zinc-50 font-sans">
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
