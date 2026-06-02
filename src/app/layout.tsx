@@ -33,8 +33,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      style={{ backgroundColor: '#ffffff' }}
     >
-      <body className="min-h-full flex flex-col bg-transparent overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-transparent overflow-x-hidden" style={{ backgroundColor: 'transparent' }}>
         <SmoothScroll>
           <Scene3D />
           <LoadingScreen />

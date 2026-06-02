@@ -41,7 +41,7 @@ export function ContactSection() {
     { scope: container }
   );
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("Form Submitted:", formData);
     alert(`Thanks ${formData.name}! We will get back to you.`);
