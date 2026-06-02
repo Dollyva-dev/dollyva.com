@@ -54,7 +54,7 @@ export function Footer() {
       {/* 1. Top Section: Call to Action */}
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center lg:px-8">
         <h2 className="text-4xl font-medium tracking-tighter text-zinc-950 sm:text-5xl md:text-6xl">
-          Let's build something <br />
+          Let&apos;s build something <br />
           <span className="font-serif italic text-zinc-400">extraordinary.</span>
         </h2>
         <Link
@@ -92,6 +92,7 @@ export function Footer() {
                 src="/logo.jpg" 
                 alt="Logo" 
                 fill 
+                sizes="(min-width: 640px) 112px, 96px"
                 className="object-contain p-2"
                 priority
               />

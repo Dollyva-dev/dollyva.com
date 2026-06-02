@@ -121,7 +121,7 @@ export function ContactSection() {
             </span>
 
             <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">Let's discuss details at</span>
+              <span className="relative z-10">Let&apos;s discuss details at</span>
               <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
             </span>
 
