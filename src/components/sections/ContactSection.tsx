@@ -1,23 +1,170 @@
+"use client";
+
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Register ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+
 export function ContactSection() {
+  const container = useRef(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    goal: "",
+    email: "",
+  });
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container.current,
+          start: "top top", 
+          end: "+=150%",    
+          scrub: 1,         
+          pin: true,        
+        },
+      });
+
+      tl.to(".reveal-mask", {
+        scaleX: 0,
+        ease: "none",
+        stagger: 0.15,
+        transformOrigin: "right center", 
+      });
+
+      // Buffer to ensure all animations finish before unpinning
+      tl.to({}, { duration: 0.5 });
+    },
+    { scope: container }
+  );
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form Submitted:", formData);
+    alert(`Thanks ${formData.name}! We will get back to you.`);
+  };
+
   return (
-    <section id="contact" className="w-full bg-transparent">
-      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
-        <h2 className="text-2xl font-semibold tracking-tight text-black">Contact</h2>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600">
-          Replace this block with your real contact details or a form.
-        </p>
-        <div className="mt-8 rounded-2xl border border-black/10 bg-zinc-50 p-6">
-          <dl className="grid gap-4 text-sm">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="font-medium text-black">Email</dt>
-              <dd className="text-zinc-700">hello@example.com</dd>
-            </div>
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="font-medium text-black">Location</dt>
-              <dd className="text-zinc-700">Remote</dd>
-            </div>
-          </dl>
-        </div>
+    <section 
+      ref={container} 
+      id="contact" 
+      className="relative w-full h-[100svh] flex flex-col items-center justify-center bg-transparent overflow-hidden selection:bg-zinc-900 selection:text-white"
+    >
+      {/* Section Header */}
+      <div className="absolute top-12 left-6 md:left-24 z-20 pointer-events-none transform-gpu flex items-center justify-center">
+        <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center">
+          Get in touch.
+        </h2>
+      </div>
+
+      <div className="mx-auto w-full max-w-7xl px-6 flex flex-col mt-24 md:mt-12">
+        
+        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
+          
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-950 text-center">
+            
+            <span className="relative inline-flex items-center overflow-hidden py-1">
+              <span className="relative z-10">Hey Dollyva, my name is</span>
+              <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
+            </span>
+
+            {/* Input 1: Name */}
+            <span className="relative inline-grid items-center min-w-[180px] sm:min-w-[220px] max-w-full overflow-hidden py-1">
+              <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
+                {formData.name || "[ your name ]"}
+              </span>
+              
+              {!formData.name && (
+                <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
+                  [ your name ]
+                </span>
+              )}
+              
+              <input
+                type="text"
+                required
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20"
+              />
+              <span className="reveal-mask absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
+            </span>
+
+            <span className="relative inline-flex items-center overflow-hidden py-1">
+              <span className="relative z-10">and I want to build a product that</span>
+              <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
+            </span>
+
+            {/* Input 2: Goal */}
+            <span className="relative inline-grid items-center min-w-[260px] sm:min-w-[360px] max-w-full overflow-hidden py-1">
+              <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
+                {formData.goal || "[ challenges expectations ]"}
+              </span>
+              
+              {!formData.goal && (
+                <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
+                  [ challenges expectations ]
+                </span>
+              )}
+
+              <input
+                type="text"
+                required
+                value={formData.goal}
+                onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
+                className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20"
+              />
+              <span className="reveal-mask absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
+            </span>
+
+            <span className="relative inline-flex items-center overflow-hidden py-1">
+              <span className="relative z-10">Let&apos;s discuss details at</span>
+              <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
+            </span>
+
+            {/* Input 3: Email */}
+            <span className="relative inline-grid items-center min-w-[240px] sm:min-w-[320px] max-w-full overflow-hidden py-1">
+              <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
+                {formData.email || "[ your email address ]"}
+              </span>
+              
+              {!formData.email && (
+                <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
+                  [ your email address ]
+                </span>
+              )}
+
+              <input
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20"
+              />
+              <span className="reveal-mask absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
+            </span>
+
+            <span className="relative inline-flex items-center overflow-hidden py-1">
+              <span className="relative z-10">to scale it out.</span>
+              <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
+            </span>
+
+          </div>
+
+          <div className="mt-4 flex justify-center w-full">
+            <button
+              type="submit"
+              className="group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-full bg-zinc-950 px-10 text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-105 hover:shadow-xl hover:shadow-zinc-900/20"
+            >
+              <span className="relative z-10">Send Message</span>
+              <div className="absolute inset-0 h-full w-full scale-x-0 origin-left bg-zinc-800 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+            </button>
+          </div>
+
+        </form>
       </div>
     </section>
   );
