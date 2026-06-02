@@ -165,7 +165,7 @@ function SceneContent() {
 
   return (
     <group position={[-0.35, -0.25, -2]} scale={1.5}>
-      <GlassRibbon color="#cbcbcb" depth={0} scale={1} speed={0.35} amplitude={0.35} radius={0.38} scrollMotion={scrollMotion} index={0} />
+      <GlassRibbon color="#fff5f5" depth={0} scale={1} speed={0.35} amplitude={0.35} radius={0.38} scrollMotion={scrollMotion} index={0} />
       <GlassRibbon color="#cdcdcd" depth={-1.8} scale={1.12} speed={0.28} amplitude={0.55} radius={0.32} scrollMotion={scrollMotion} index={1} />
       <GlassRibbon color="#ffffff" depth={-3.6} scale={1.28} speed={0.22} amplitude={0.75} radius={0.26} scrollMotion={scrollMotion} index={2} />
     </group>
