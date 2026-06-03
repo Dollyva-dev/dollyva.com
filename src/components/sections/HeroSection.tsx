@@ -60,7 +60,7 @@ export function HeroSection() {
             <span className="hero-text block leading-[0.85] text-zinc-400 italic font-serif">better than</span>
           </div>
           <div className="overflow-hidden pb-2">
-            <span className="hero-text block leading-[0.85]">ordinary.</span>
+            <span className="hero-text block leading-[0.90]">ordinary.</span>
           </div>
         </h1>
 
