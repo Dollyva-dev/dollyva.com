@@ -58,7 +58,7 @@ export function Footer() {
           <span className="font-serif italic text-zinc-400">extraordinary.</span>
         </h2>
         <Link
-          href="#contact"
+          href="/#contact"
           className="group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-full bg-zinc-950 px-8 text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-105"
         >
           <span className="relative z-10">Start a Project</span>

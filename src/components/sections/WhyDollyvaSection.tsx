@@ -16,12 +16,29 @@ const reasons = [
 ];
 
 export function WhyDollyvaSection() {
-  const container = useRef(null);
+  const container = useRef<HTMLDivElement>(null);
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      // Clear any previous triggers for fast refresh
+      ScrollTrigger.getAll().forEach(st => {
+        if (st.vars.id === "why-dollyva-main") st.kill();
+      });
+
       const items = gsap.utils.toArray<HTMLElement>(".reason-item");
-      if (!items.length) return;
+      if (!items.length || !headerWrapperRef.current || !container.current) return;
+
+      const header = headerWrapperRef.current;
+
+      // Calculate the distance from its natural absolute top-left position to the center of the screen
+      const xOffset = window.innerWidth / 2 - (header.offsetLeft + header.offsetWidth / 2);
+      const yOffset = window.innerHeight / 2 - (header.offsetTop + header.offsetHeight / 2);
+
+      // Calculate a dynamic scale so the text width takes up 75% of the screen width
+      const targetWidth = window.innerWidth * 0.75;
+      const calculatedScale = targetWidth / header.offsetWidth;
+      const initialScale = Math.max(1.5, Math.min(calculatedScale, 5));
 
       // 1. Set the initial 3D states (Starting HUGE at the BOTTOM)
       gsap.set(items, {
@@ -32,24 +49,51 @@ export function WhyDollyvaSection() {
         transformOrigin: "center center -200px",
       });
 
-      // Ensure the very first item is fully visible in focus on load
-      gsap.set(items[0], {
-        opacity: 1,
-        scale: 1,
-        y: "0%",
-        rotationX: 0,
-      });
-
       // 2. Create the scroll-tied timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container.current,
           start: "top top",
-          end: "+=350%", // Pins the section for 3.5x the height of the screen
+          end: "+=400%", // Pins the section for 4x the height of the screen (to accommodate entrance)
           scrub: 1, // Smooth scrubbing tied to scrollbar
           pin: true,
+          id: "why-dollyva-main",
         },
       });
+
+      // Part 1: Entrance (Header scales down & item 0 flies in)
+      tl.fromTo(header,
+        {
+          scale: initialScale,
+          x: xOffset,
+          y: yOffset,
+        },
+        {
+          scale: 1,
+          x: 0,
+          y: 0,
+          duration: 1,
+          ease: "power2.inOut",
+        }
+      );
+
+      tl.fromTo(items[0],
+        {
+          opacity: 0,
+          scale: 2.5,
+          y: "100%",
+          rotationX: -45,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: "0%",
+          rotationX: 0,
+          duration: 1,
+          ease: "power2.inOut",
+        },
+        "<" // start together
+      );
 
       // 3. Sequence the bottom-to-top fly-through animations
       items.forEach((item, i) => {
@@ -65,7 +109,7 @@ export function WhyDollyvaSection() {
               duration: 1,
               ease: "power2.inOut",
             },
-            i
+            1 + i // starts after entrance phase
           );
 
           // Animate the NEXT item rising from the BOTTOM and scaling down to normal
@@ -79,7 +123,7 @@ export function WhyDollyvaSection() {
               duration: 1,
               ease: "power2.inOut",
             },
-            i
+            1 + i // starts after entrance phase
           );
         }
       });
@@ -88,7 +132,7 @@ export function WhyDollyvaSection() {
       tl.fromTo(
         ".scroll-progress",
         { scaleX: 0 },
-        { scaleX: 1, duration: items.length - 1, ease: "none" },
+        { scaleX: 1, duration: items.length, ease: "none" },
         0
       );
     },
@@ -103,7 +147,7 @@ export function WhyDollyvaSection() {
       <div className="relative h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden [perspective:1000px]">
         
         {/* Section Header (match WhatWeDoSection) */}
-        <div className="absolute top-12 left-6 md:left-24 z-20 pointer-events-none transform-gpu flex items-center justify-center">
+        <div ref={headerWrapperRef} className="absolute top-12 left-6 md:left-24 z-20 pointer-events-none transform-gpu flex items-center justify-center">
           <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center">
             Why Dollyva.
           </h2>
