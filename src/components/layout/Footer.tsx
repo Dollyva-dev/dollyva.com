@@ -75,9 +75,9 @@ export function Footer() {
             Socials
           </p>
           <div className="flex gap-5 text-sm font-medium text-zinc-900">
-            <a href="#" className="transition-colors hover:text-zinc-500">Instagram</a>
-            <a href="#" className="transition-colors hover:text-zinc-500">LinkedIn</a>
-            <a href="#" className="transition-colors hover:text-zinc-500">Twitter</a>
+            <a href="https://www.instagram.com/dollyva.team/" className="transition-colors hover:text-zinc-500">Instagram</a>
+            <a href="https://www.linkedin.com/company/dollyva" className="transition-colors hover:text-zinc-500">LinkedIn</a>
+            <a href="https://www.facebook.com/profile.php?id=61590359254322" className="transition-colors hover:text-zinc-500">Facebook</a>
           </div>
         </div>
 
