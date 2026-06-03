@@ -175,7 +175,7 @@ export function WhatWeDoSection() {
                 }}>{index + 1}</span>
               </div>
 
-              <h3 className="relative z-20 text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tighter mb-6 md:mb-8 leading-[1.1] text-zinc-900 line-clamp-2">
+              <h3 className="relative z-20 text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tighter mb-6 md:mb-8 leading-[1.3] text-zinc-900 line-clamp-2">
                 {service.title}
               </h3>
               <p className="relative z-20 text-lg sm:text-xl md:text-2xl text-zinc-700 leading-relaxed max-w-2xl text-pretty font-medium line-clamp-4">
