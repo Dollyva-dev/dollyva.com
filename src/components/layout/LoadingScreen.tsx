@@ -1,18 +1,66 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
+
+let isFirstLoad = true;
 
 export function LoadingScreen() {
   const container = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const textWrapperRef = useRef<HTMLDivElement>(null);
   const textFillRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
   const [isDone, setIsDone] = useState(false);
+  const [customText, setCustomText] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Force scroll to top on mount
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+
+      if (isFirstLoad) {
+        isFirstLoad = false;
+        // Strip the hash on hard reload so we don't jump to sections
+        if (window.location.hash) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+      } else if (!window.location.hash) {
+        // On client-side navigation, scroll to top if no hash
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // Check initial hash for cross-page hash navigations (only matters if we didn't just strip it)
+    if (typeof window !== 'undefined' && window.location.hash === '#contact') {
+      setCustomText('GET IN TOUCH');
+    }
+
+    const handleTrigger = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      if (customEvent.detail) {
+        setCustomText(customEvent.detail);
+      }
+      setIsDone(false);
+    };
+
+    window.addEventListener('trigger-loading', handleTrigger);
+    return () => window.removeEventListener('trigger-loading', handleTrigger);
+  }, []);
 
   useEffect(() => {
     // Prevent scrolling while loading
     document.body.style.overflow = "hidden";
+
+    // Hide the header logo instantly if it exists (for page transitions)
+    const headerLogo = document.getElementById("header-logo");
+    if (headerLogo) {
+      gsap.set(headerLogo, { opacity: 0 });
+    }
 
     // Set initial position using GSAP to avoid conflict with CSS
     gsap.set(logoRef.current, { 
@@ -22,7 +70,8 @@ export function LoadingScreen() {
       left: "50%",
       width: "120px",
       height: "120px",
-      scale: 1
+      scale: 1,
+      opacity: 1
     });
 
     const tl = gsap.timeline({
@@ -30,6 +79,15 @@ export function LoadingScreen() {
         setIsDone(true);
         document.body.style.overflow = "";
         
+        // Ensure we scroll to the hash if it exists
+        if (window.location.hash) {
+          const el = document.querySelector(window.location.hash);
+          if (el) {
+            // Use setTimeout to allow DOM to update overflow before scrolling
+            setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 10);
+          }
+        }
+
         // Show the actual header logo
         const headerLogo = document.getElementById("header-logo");
         if (headerLogo) {
@@ -105,6 +163,11 @@ export function LoadingScreen() {
           console.warn("Loading screen stuck, executing fallback timeout");
           document.body.style.overflow = "";
           
+          if (window.location.hash) {
+            const el = document.querySelector(window.location.hash);
+            if (el) setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 10);
+          }
+
           const headerLogo = document.getElementById("header-logo");
           if (headerLogo) {
             gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
@@ -122,6 +185,14 @@ export function LoadingScreen() {
       clearTimeout(fallbackTimeout);
     };
   }, []);
+
+  const getLoadingText = (path: string) => {
+    if (customText) return customText;
+    if (path.startsWith('/services')) return 'SERVICES';
+    if (path.startsWith('/portfolio')) return 'PORTFOLIO';
+    if (path.startsWith('/about')) return 'MEET THE TEAM';
+    return 'DOLLYVA';
+  };
 
   if (isDone) return null;
 
@@ -156,7 +227,7 @@ export function LoadingScreen() {
           className="text-4xl sm:text-5xl font-black tracking-[0.4em] text-zinc-900 whitespace-nowrap"
           style={{ clipPath: "inset(0% 100% 0% 0%)" }}
         >
-          DOLLYVA
+          {getLoadingText(pathname)}
         </div>
       </div>
     </div>
