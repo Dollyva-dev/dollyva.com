@@ -98,6 +98,29 @@ export function LoadingScreen() {
     // Hold the timeline for the duration of the movement animation
     tl.to({}, { duration: 1.1 });
 
+    // Fallback: Force complete loading after 6 seconds to ensure the site is never stuck
+    const fallbackTimeout = setTimeout(() => {
+      setIsDone((done) => {
+        if (!done) {
+          console.warn("Loading screen stuck, executing fallback timeout");
+          document.body.style.overflow = "";
+          
+          const headerLogo = document.getElementById("header-logo");
+          if (headerLogo) {
+            gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
+          }
+          
+          window.dispatchEvent(new CustomEvent("app-loaded"));
+          window.dispatchEvent(new CustomEvent("logo-arrived"));
+          return true;
+        }
+        return done;
+      });
+    }, 6000);
+
+    return () => {
+      clearTimeout(fallbackTimeout);
+    };
   }, []);
 
   if (isDone) return null;
