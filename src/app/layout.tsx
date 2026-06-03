@@ -5,7 +5,7 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
-import { Scene3D } from "@/components/layout/Scene3D";
+import { Scene3DWrapper } from "@/components/layout/Scene3DWrapper";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -35,12 +35,12 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
       style={{ backgroundColor: '#ffffff' }}
     >
-      <body className="min-h-full flex flex-col bg-transparent overflow-x-hidden" style={{ backgroundColor: 'transparent' }}>
+      <body className="min-h-full flex flex-col bg-white overflow-x-hidden" style={{ backgroundColor: '#ffffff' }}>
+        <Scene3DWrapper />
         <SmoothScroll>
-          <Scene3D />
           <LoadingScreen />
           {/* Changed bg-zinc-50 to bg-transparent so the 3D scene is visible underneath */}
-          <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-10 overflow-x-hidden">
+          <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-20 overflow-x-hidden">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
