@@ -2,13 +2,21 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 type ScrollMotion = {
   progress: number;
   target: number;
   velocity: number;
+};
+
+// Module-level mutable state to track scroll updates across frames
+// without violating React Compiler rules regarding props immutability.
+const globalScrollMotion: ScrollMotion = {
+  progress: 0,
+  target: 0,
+  velocity: 0,
 };
 
 function GlassRibbon({
@@ -18,7 +26,6 @@ function GlassRibbon({
   speed,
   amplitude,
   radius,
-  scrollMotion,
   index,
 }: {
   color: string;
@@ -27,7 +34,6 @@ function GlassRibbon({
   speed: number;
   amplitude: number;
   radius: number;
-  scrollMotion: React.MutableRefObject<ScrollMotion>;
   index: number;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -49,11 +55,17 @@ function GlassRibbon({
     }
 
     const curve = new THREE.CatmullRomCurve3(points);
-    const geo = new THREE.TubeGeometry(curve, 600, radius, 32, false);
+    const geo = new THREE.TubeGeometry(curve, 80, radius, 8, false);
     const origArr = geo.attributes.position.array.slice() as Float32Array;
 
     return { geometry: geo, originalPositions: origArr };
   }, [amplitude, radius]);
+
+  // Keep a ref to the active geometry to satisfy React Compiler's mutability rules inside useFrame
+  const activeGeometryRef = useRef<THREE.TubeGeometry | null>(null);
+  useEffect(() => {
+    activeGeometryRef.current = geometry;
+  }, [geometry]);
 
   useFrame(({ mouse }, delta) => {
     if (!meshRef.current) return;
@@ -62,7 +74,7 @@ function GlassRibbon({
     const dt = Math.min(delta, 0.08);
     timeRef.current += dt * speed;
 
-    const motion = scrollMotion.current;
+    const motion = globalScrollMotion;
     const previousProgress = motion.progress;
     motion.progress = THREE.MathUtils.damp(motion.progress, motion.target, 5.5, dt);
     motion.velocity = (motion.progress - previousProgress) / Math.max(dt, 0.0001);
@@ -84,7 +96,9 @@ function GlassRibbon({
     meshRef.current.position.x = THREE.MathUtils.damp(meshRef.current.position.x, targetX, 4.8, dt);
     meshRef.current.position.y = THREE.MathUtils.damp(meshRef.current.position.y, targetY, 4.8, dt);
 
-    const positions = geometry.attributes.position;
+    const activeGeom = activeGeometryRef.current;
+    if (!activeGeom) return;
+    const positions = activeGeom.attributes.position;
 
     // 💧 MOLTEN SURFACE BULGE CALCULATIONS
     // Mutates vertex scales dynamically to create heavy flowing fluid patterns
@@ -104,11 +118,9 @@ function GlassRibbon({
     }
 
     positions.needsUpdate = true;
-    geometry.computeVertexNormals();
+    activeGeom.computeVertexNormals();
   });
 
-  // Pure white light dispersion profiles ensure zero gray or blue discolorations
-  const cachedAttenuationColor = useMemo(() => new THREE.Color("#ffffff"), []);
 
   return (
     <mesh
@@ -119,38 +131,26 @@ function GlassRibbon({
     >
       <meshPhysicalMaterial
         color={color}
-        
-        // 💎 TRANSPARENT LIQUID CRYSTAL ENGINE
-        transmission={0.92}           // Slightly reduced to minimize dark edge banding
-        thickness={1.6}               // Lower depth reduces edge darkening
-        ior={1.35}                    // Softer refraction to avoid harsh borders
-        
-        // ✨ HIGH-GLOSS SHEEN COATINGS
-        envMapIntensity={0.9}         // Softer environment highlights reduce black rims
-        roughness={0.04}              // Tiny roughness diffuses edge contrast
-        metalness={0.0}               // Stripped completely to clear out dark reflections
-        clearcoat={0.35}              // Lower clearcoat reduces harsh specular rims
-        clearcoatRoughness={0.12}     
-        reflectivity={0.4}            // Keeps reflections subtle
-        specularIntensity={0.4}
-        
-        // 🔳 MOLECULAR FILTER DENSITY
-        attenuationColor={cachedAttenuationColor}
-        attenuationDistance={6.0}     // Longer distance reduces perceived edge darkening
+        transparent={true}
+        opacity={0.65}
+        roughness={0.08}
+        metalness={0.1}
+        clearcoat={0.8}
+        clearcoatRoughness={0.1}
+        reflectivity={0.8}
+        envMapIntensity={1.0}
       />
     </mesh>
   );
 }
 
 function SceneContent() {
-  const scrollMotion = useRef<ScrollMotion>({ progress: 0, target: 0, velocity: 0 });
-
   useEffect(() => {
     const updateScroll = () => {
       const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
       const target = documentHeight > 0 ? window.scrollY / documentHeight : 0;
 
-      scrollMotion.current.target = THREE.MathUtils.clamp(target, 0, 1);
+      globalScrollMotion.target = THREE.MathUtils.clamp(target, 0, 1);
     };
 
     updateScroll();
@@ -165,24 +165,16 @@ function SceneContent() {
 
   return (
     <group position={[-0.35, -0.25, -2]} scale={1.5}>
-      <GlassRibbon color="#fff5f5" depth={0} scale={1} speed={0.35} amplitude={0.35} radius={0.38} scrollMotion={scrollMotion} index={0} />
-      <GlassRibbon color="#cdcdcd" depth={-1.8} scale={1.12} speed={0.28} amplitude={0.55} radius={0.32} scrollMotion={scrollMotion} index={1} />
-      <GlassRibbon color="#ffffff" depth={-3.6} scale={1.28} speed={0.22} amplitude={0.75} radius={0.26} scrollMotion={scrollMotion} index={2} />
+      <GlassRibbon color="#fff5f5" depth={0} scale={1} speed={0.35} amplitude={0.35} radius={0.38} index={0} />
+      <GlassRibbon color="#cdcdcd" depth={-1.8} scale={1.12} speed={0.28} amplitude={0.55} radius={0.32} index={1} />
+      <GlassRibbon color="#ffffff" depth={-3.6} scale={1.28} speed={0.22} amplitude={0.75} radius={0.26} index={2} />
     </group>
   );
 }
 
 export function Scene3D() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
   return (
-    <div className="fixed inset-0 -z-10 pointer-events-none w-full h-full">
+    <div className="fixed inset-0 z-10 pointer-events-none w-full h-full">
       <Canvas 
         camera={{ position: [0, 0, 10], fov: 42 }} 
         dpr={[1, 2]}
@@ -191,14 +183,16 @@ export function Scene3D() {
         {/* CRITICAL FOR TRANSMISSION: Provides an interior background layer inside the canvas for glass shaders to warp */}
         <color attach="background" args={["#ffffff"]} />
         
-        {/* Softbox lighting environment layout maps pristine light sheets naturally */}
-        <Environment preset="studio" />
+        <Suspense fallback={null}>
+          {/* Softbox lighting environment layout maps pristine light sheets naturally */}
+          <Environment preset="studio" />
 
-        <ambientLight intensity={1.6} />
-        <directionalLight position={[10, 20, 10]} intensity={2.5} color="#fffdfd" />
-        <directionalLight position={[-10, -10, 5]} intensity={0.5} color="#ffffff" />
+          <ambientLight intensity={1.6} />
+          <directionalLight position={[10, 20, 10]} intensity={2.5} color="#fffdfd" />
+          <directionalLight position={[-10, -10, 5]} intensity={0.5} color="#ffffff" />
 
-        <SceneContent />
+          <SceneContent />
+        </Suspense>
       </Canvas>
     </div>
   );

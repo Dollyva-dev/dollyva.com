@@ -3,11 +3,18 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export function Header() {
   const [isHovered, setIsHovered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLogoArrived, setIsLogoArrived] = useState(false);
+  const pathname = usePathname();
+
+  // Reset logo arrival state on page navigation
+  useEffect(() => {
+    setIsLogoArrived(false);
+  }, [pathname]);
 
   const navItems = [
     { label: "About", href: "/about#about-page-section" },
@@ -50,7 +57,13 @@ export function Header() {
     >
       {/* Logo / Trigger Container */}
       <Link
-        href="/#top"
+        href="/"
+        onClick={(e) => {
+          if (window.location.pathname === "/") {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }}
         className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110"
       >
         <Image
@@ -84,6 +97,15 @@ export function Header() {
 
         <Link
           href="/#contact"
+          onClick={(e) => {
+            if (pathname === "/") {
+              // Trigger animation manually since template won't remount
+              window.dispatchEvent(
+                new CustomEvent("trigger-loading", { detail: "GET IN TOUCH" })
+              );
+              setIsLogoArrived(false);
+            }
+          }}
           className="shrink-0 whitespace-nowrap rounded-full bg-zinc-900 px-5 py-2.5 text-base font-bold text-white transition-transform hover:scale-105"
         >
           Let&apos;s Talk

@@ -9,7 +9,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export function ContactSection() {
-  const container = useRef(null);
+  const container = useRef<HTMLDivElement>(null);
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     goal: "",
@@ -18,22 +19,72 @@ export function ContactSection() {
 
   useGSAP(
     () => {
+      // Clear any previous triggers for fast refresh
+      ScrollTrigger.getAll().forEach(st => {
+        if (st.vars.id === "contact-main") st.kill();
+      });
+
+      if (!headerWrapperRef.current || !container.current) return;
+
+      const header = headerWrapperRef.current;
+
+      // Calculate the distance from its natural absolute top-left position to the center of the screen
+      const xOffset = window.innerWidth / 2 - (header.offsetLeft + header.offsetWidth / 2);
+      const yOffset = window.innerHeight / 2 - (header.offsetTop + header.offsetHeight / 2);
+
+      // Calculate a dynamic scale so the text width takes up 75% of the screen width
+      const targetWidth = window.innerWidth * 0.75;
+      const calculatedScale = targetWidth / header.offsetWidth;
+      const initialScale = Math.max(1.5, Math.min(calculatedScale, 5));
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container.current,
           start: "top top", 
-          end: "+=150%",    
+          end: "+=200%", // Slightly increased scroll duration to fit entrance smoothly   
           scrub: 1,         
           pin: true,        
+          id: "contact-main",
         },
       });
 
+      // Part 1: Entrance (Header scales down & Form container slides up/fades in)
+      tl.fromTo(header,
+        {
+          scale: initialScale,
+          x: xOffset,
+          y: yOffset,
+        },
+        {
+          scale: 1,
+          x: 0,
+          y: 0,
+          duration: 1,
+          ease: "power2.inOut",
+        }
+      );
+
+      tl.fromTo(".form-wrapper",
+        {
+          opacity: 0,
+          y: 150,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power2.inOut",
+        },
+        "<" // start at the same time
+      );
+
+      // Part 2: Form reveal masks
       tl.to(".reveal-mask", {
         scaleX: 0,
         ease: "none",
         stagger: 0.15,
         transformOrigin: "right center", 
-      });
+      }, 1); // Starts after entrance phase (duration 1)
 
       // Buffer to ensure all animations finish before unpinning
       tl.to({}, { duration: 0.5 });
@@ -54,13 +105,13 @@ export function ContactSection() {
       className="relative w-full h-[100svh] flex flex-col items-center justify-center bg-transparent overflow-hidden selection:bg-zinc-900 selection:text-white"
     >
       {/* Section Header */}
-      <div className="absolute top-12 left-6 md:left-24 z-20 pointer-events-none transform-gpu flex items-center justify-center">
+      <div ref={headerWrapperRef} className="absolute top-12 left-6 md:left-24 z-20 pointer-events-none transform-gpu flex items-center justify-center">
         <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center">
           Get in touch.
         </h2>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-6 flex flex-col mt-24 md:mt-12">
+      <div className="form-wrapper mx-auto w-full max-w-7xl px-6 flex flex-col mt-24 md:mt-12">
         
         <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
           
