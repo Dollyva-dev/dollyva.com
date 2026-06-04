@@ -11,6 +11,38 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
+function FooterAnimatedLink({ link, index }: { link: { label: string; href: string }; index: number }) {
+  const letters = link.label.split("");
+  return (
+    <Link 
+      href={link.href} 
+      className="group flex items-center gap-4 text-lg lg:text-xl 2xl:text-3xl font-medium text-zinc-900"
+    >
+      <span className="text-xs lg:text-sm 2xl:text-base font-mono text-zinc-300 transition-colors group-hover:text-zinc-900">
+        0{index + 1}
+      </span>
+      <span className="relative flex overflow-hidden">
+        {letters.map((letter, i) => (
+          <span key={i} className="relative inline-block whitespace-pre">
+            <span
+              className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-900"
+              style={{ transitionDelay: `${i * 0.015}s` }}
+            >
+              {letter}
+            </span>
+            <span
+              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-500 italic"
+              style={{ transitionDelay: `${i * 0.015}s` }}
+            >
+              {letter}
+            </span>
+          </span>
+        ))}
+      </span>
+    </Link>
+  );
+}
+
 export function Footer() {
   const container = useRef(null);
   const textRef = useRef(null);
@@ -79,21 +111,7 @@ export function Footer() {
               { label: "Portfolio", href: "/portfolio" },
               { label: "Let's talk", href: "/contact" },
             ].map((link, i) => (
-              <Link 
-                key={i} 
-                href={link.href} 
-                className="group flex items-center gap-4 text-lg lg:text-xl 2xl:text-3xl font-medium text-zinc-900"
-              >
-                <span className="text-xs lg:text-sm 2xl:text-base font-mono text-zinc-300 transition-colors group-hover:text-zinc-900">
-                  0{i + 1}
-                </span>
-                <span className="relative flex h-6 2xl:h-8 overflow-hidden">
-                  <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-6 2xl:group-hover:-translate-y-8">
-                    <span className="h-6 2xl:h-8 flex items-center">{link.label}</span>
-                    <span className="h-6 2xl:h-8 flex items-center italic text-zinc-500">{link.label}</span>
-                  </span>
-                </span>
-              </Link>
+              <FooterAnimatedLink key={i} link={link} index={i} />
             ))}
           </nav>
         </div>
