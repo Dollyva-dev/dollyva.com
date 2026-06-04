@@ -15,8 +15,6 @@ export function Footer() {
 
   useGSAP(
     () => {
-      // Changed from scrub to a timed playback with a "back.out" ease 
-      // so the letters spring into place with a slight overshoot.
       gsap.fromTo(
         ".footer-letter",
         { 
@@ -28,13 +26,13 @@ export function Footer() {
           rotationX: 0,
           y: "0%",
           opacity: 1,
-          duration: 1.2,           // Takes 1.2 seconds to complete
-          stagger: 0.08,           // Creates a sweeping wave effect left-to-right
-          ease: "back.out(1.2)",   // Gives the letters a tactile, premium "snap"
+          duration: 1.2,
+          stagger: 0.08,
+          ease: "back.out(1.2)",
           scrollTrigger: {
             trigger: container.current,
-            start: "top 60%",      // Fires exactly when the footer is 40% visible
-            toggleActions: "play none none reverse", // Reverses if they scroll back up
+            start: "top 60%",
+            toggleActions: "play none none reverse",
           },
         }
       );
@@ -66,56 +64,86 @@ export function Footer() {
         </Link>
       </div>
 
-      {/* 2. Middle Section: Navigation, Centered Logo, and Legal/Copyright */}
+      {/* 2. Middle Section: Navigation, Centered Bare Logo, and Legal/Socials */}
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-8 px-6 md:flex-row lg:px-8">
         
-        {/* Left column: Social Links */}
-        <div className="flex w-full flex-col items-center gap-2 md:w-1/3 md:items-start">
+        {/* Left column: Uncommon Navigation Links with Rolling Hover Effect */}
+        <div className="flex w-full flex-col gap-5 md:w-1/3 md:items-start">
           <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
-            Socials
+            Menu
           </p>
-          <div className="flex gap-5 text-sm font-medium text-zinc-900">
-            <a href="https://www.instagram.com/dollyva.team/" className="transition-colors hover:text-zinc-500">Instagram</a>
-            <a href="https://www.linkedin.com/company/dollyva" className="transition-colors hover:text-zinc-500">LinkedIn</a>
-            <a href="https://www.facebook.com/profile.php?id=61590359254322" className="transition-colors hover:text-zinc-500">Facebook</a>
-          </div>
+          <nav className="flex flex-col gap-3">
+            {[
+              { label: "Meet the team", href: "/team" },
+              { label: "Services", href: "/services" },
+              { label: "Portfolio", href: "/portfolio" },
+              { label: "Let's talk", href: "/contact" },
+            ].map((link, i) => (
+              <Link 
+                key={i} 
+                href={link.href} 
+                className="group flex items-center gap-4 text-lg font-medium text-zinc-900"
+              >
+                <span className="text-xs font-mono text-zinc-300 transition-colors group-hover:text-zinc-900">
+                  0{i + 1}
+                </span>
+                <span className="relative flex h-6 overflow-hidden">
+                  <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-6">
+                    <span className="h-6">{link.label}</span>
+                    <span className="h-6 italic text-zinc-500">{link.label}</span>
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        {/* Center column: Interactive Logo */}
+        {/* Center column: Enlarged, Bare Interactive Logo */}
         <div 
           onClick={scrollToTop}
-          className="group flex cursor-pointer flex-col items-center gap-3 md:w-1/3"
+          className="group flex cursor-pointer flex-col items-center gap-4 md:w-1/3"
         >
-          <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-zinc-50 p-2 shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-zinc-900/10 sm:h-28 sm:w-28">
-            <div className="relative h-full w-full overflow-hidden rounded-full bg-white">
-              <Image 
-                src="/logo.jpg" 
-                alt="Logo" 
-                fill 
-                sizes="(min-width: 640px) 112px, 96px"
-                className="object-contain p-2"
-                priority
-              />
-            </div>
+          <div className="relative flex h-36 w-36 items-center justify-center transition-transform duration-500 group-hover:scale-105 sm:h-48 sm:w-48">
+            <Image 
+              src="/logo.jpg" 
+              alt="Logo" 
+              fill 
+              sizes="(min-width: 640px) 192px, 144px"
+              className="object-contain"
+              priority
+            />
           </div>
-          <span className="text-xs font-bold uppercase tracking-widest text-zinc-900 transition-colors group-hover:text-zinc-500">
-            Back to Top
-          </span>
         </div>
 
-        {/* Right column: Privacy, Terms, and Rights Statement */}
-        <div className="flex w-full flex-col items-center gap-2 md:w-1/3 md:items-end text-center md:text-right">
-          <div className="flex gap-4 text-xs font-medium text-zinc-500">
-            <Link href="/privacy" className="transition-colors hover:text-zinc-900">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="transition-colors hover:text-zinc-900">
-              Terms of Service
-            </Link>
+        {/* Right column: Info & Legal */}
+        <div className="flex w-full flex-col gap-8 md:w-1/3 md:items-end md:text-right">
+          <div className="flex flex-col gap-3 text-left md:text-right">
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              Connect
+            </p>
+            <div className="flex gap-3 md:justify-end">
+              <a href="https://www.instagram.com/dollyva.team/" className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-all duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white hover:-translate-y-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="https://www.linkedin.com/company/dollyva" className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-all duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white hover:-translate-y-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61590359254322" className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-all duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white hover:-translate-y-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+            </div>
           </div>
-          <p className="text-sm text-zinc-500 font-medium">
-            &copy; {new Date().getFullYear()} Dollyva. All rights reserved.
-          </p>
+          
+          <div className="mt-auto flex flex-col gap-3 text-left md:text-right">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-zinc-500 md:justify-end">
+              <Link href="/privacy" className="transition-colors hover:text-zinc-900">Privacy Policy</Link>
+              <span className="text-zinc-300 hidden md:inline">•</span>
+              <Link href="/terms" className="transition-colors hover:text-zinc-900">Terms of Service</Link>
+            </div>
+            <p className="text-xs text-zinc-400 font-medium">
+              &copy; {new Date().getFullYear()} Dollyva. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
 
