@@ -4,7 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
 
+
+
+// ==========================================
+// 2. Main Header Component
+// ==========================================
 export function Header() {
   const [isHovered, setIsHovered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -20,7 +26,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       // Shrinks when the user scrolls past 50px
-      setIsScrolled(window.scrollY > 50); 
+      setIsScrolled(window.scrollY > 50);
     };
 
     const handleLogoArrived = () => {
@@ -29,7 +35,7 @@ export function Header() {
 
     window.addEventListener("scroll", handleScroll);
     window.addEventListener("logo-arrived", handleLogoArrived);
-    
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("logo-arrived", handleLogoArrived);
@@ -84,7 +90,7 @@ export function Header() {
           ].map((item) => (
             <Link
               key={item.label}
-              className="rounded-full px-3 py-2 text-base font-medium text-zinc-600 transition-all hover:bg-zinc-100 hover:text-zinc-900 whitespace-nowrap"
+              className="rounded-full px-3 py-2 text-base font-medium text-zinc-600 whitespace-nowrap transition-all hover:bg-zinc-100 hover:text-zinc-900"
               href={item.href}
             >
               {item.label}
@@ -92,8 +98,11 @@ export function Header() {
           ))}
         </div>
 
-        <Link
+        {/* Integrated Animated Button */}
+        <AnimatedButton
+          text="Let's Talk"
           href="/#contact"
+          className="bg-zinc-900 px-5 py-2.5"
           onClick={(e) => {
             if (pathname === "/") {
               // Trigger animation manually since template won't remount
@@ -103,10 +112,7 @@ export function Header() {
               setIsLogoArrived(false);
             }
           }}
-          className="shrink-0 whitespace-nowrap rounded-full bg-zinc-900 px-5 py-2.5 text-base font-bold text-white transition-transform hover:scale-105"
-        >
-          Let&apos;s Talk
-        </Link>
+        />
       </nav>
     </header>
   );
