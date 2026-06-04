@@ -9,6 +9,13 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLogoArrived, setIsLogoArrived] = useState(false);
 
+  const navItems = [
+    { label: "About", href: "/about#about-page-section" },
+    { label: "Features", href: "/features" },
+    { label: "Services", href: "/services" },
+    { label: "Portfolio", href: "/portfolio" },
+  ];
+
   // Track scroll position to determine if we've left the hero section
   useEffect(() => {
     const handleScroll = () => {
@@ -64,13 +71,13 @@ export function Header() {
         }`}
       >
         <div className="flex flex-1 items-center justify-center gap-1 sm:gap-2">
-          {["About", "Features", "Services", "Portfolio"].map((item) => (
+          {navItems.map((item) => (
             <Link
-              key={item}
+              key={item.label}
               className="rounded-full px-3 py-2 text-base font-medium text-zinc-600 transition-all hover:bg-zinc-100 hover:text-zinc-900"
-              href={`/${item.toLowerCase()}`}
+              href={item.href}
             >
-              {item}
+              {item.label}
             </Link>
           ))}
         </div>
