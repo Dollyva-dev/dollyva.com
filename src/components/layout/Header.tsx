@@ -8,6 +8,36 @@ import { AnimatedButton } from "@/components/ui/AnimatedButton";
 
 
 
+function AnimatedHeaderLink({ label, href }: { label: string; href: string }) {
+  const letters = label.split("");
+
+  return (
+    <Link
+      href={href}
+      className="group relative inline-flex overflow-hidden rounded-full px-3 py-2 text-base font-medium text-zinc-600 transition-colors hover:bg-zinc-100"
+    >
+      <span className="relative flex overflow-hidden">
+        {letters.map((letter, i) => (
+          <span key={i} className="relative inline-block whitespace-pre">
+            <span
+              className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+              style={{ transitionDelay: `${i * 0.015}s` }}
+            >
+              {letter}
+            </span>
+            <span
+              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-900"
+              style={{ transitionDelay: `${i * 0.015}s` }}
+            >
+              {letter}
+            </span>
+          </span>
+        ))}
+      </span>
+    </Link>
+  );
+}
+
 // ==========================================
 // 2. Main Header Component
 // ==========================================
@@ -88,13 +118,7 @@ export function Header() {
             { label: "Services", href: "/services" },
             { label: "Portfolio", href: "/portfolio" },
           ].map((item) => (
-            <Link
-              key={item.label}
-              className="rounded-full px-3 py-2 text-base font-medium text-zinc-600 whitespace-nowrap transition-all hover:bg-zinc-100 hover:text-zinc-900"
-              href={item.href}
-            >
-              {item.label}
-            </Link>
+            <AnimatedHeaderLink key={item.label} label={item.label} href={item.href} />
           ))}
         </div>
 
