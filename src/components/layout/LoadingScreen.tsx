@@ -74,8 +74,11 @@ export function LoadingScreen() {
       opacity: 1
     });
 
+    let fallbackTimeout: ReturnType<typeof setTimeout>;
+
     const tl = gsap.timeline({
       onComplete: () => {
+        clearTimeout(fallbackTimeout);
         setIsDone(true);
         document.body.style.overflow = "";
         
@@ -157,28 +160,23 @@ export function LoadingScreen() {
     tl.to({}, { duration: 1.1 });
 
     // Fallback: Force complete loading after 6 seconds to ensure the site is never stuck
-    const fallbackTimeout = setTimeout(() => {
-      setIsDone((done) => {
-        if (!done) {
-          console.warn("Loading screen stuck, executing fallback timeout");
-          document.body.style.overflow = "";
-          
-          if (window.location.hash) {
-            const el = document.querySelector(window.location.hash);
-            if (el) setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 10);
-          }
+    fallbackTimeout = setTimeout(() => {
+      console.warn("Loading screen stuck, executing fallback timeout");
+      document.body.style.overflow = "";
+      
+      if (window.location.hash) {
+        const el = document.querySelector(window.location.hash);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 10);
+      }
 
-          const headerLogo = document.getElementById("header-logo");
-          if (headerLogo) {
-            gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
-          }
-          
-          window.dispatchEvent(new CustomEvent("app-loaded"));
-          window.dispatchEvent(new CustomEvent("logo-arrived"));
-          return true;
-        }
-        return done;
-      });
+      const headerLogo = document.getElementById("header-logo");
+      if (headerLogo) {
+        gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
+      }
+      
+      window.dispatchEvent(new CustomEvent("app-loaded"));
+      window.dispatchEvent(new CustomEvent("logo-arrived"));
+      setIsDone(true);
     }, 6000);
 
     return () => {
