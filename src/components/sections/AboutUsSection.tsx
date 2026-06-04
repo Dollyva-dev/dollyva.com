@@ -165,9 +165,8 @@ export function AboutUsSection() {
               ref={heroHeadingRef}
               className="about-hero-title pl-2 sm:pl-3 text-5xl sm:text-7xl md:text-[6.5rem] font-medium tracking-tighter text-zinc-950 leading-[0.9] text-balance transform-gpu"
             >
-              Building Digital <br />
-              Experiences That <br />
-              <span className="font-serif italic font-normal text-zinc-400">Inspire Growth.</span>
+              Where Vision<br />
+              Meets Execution<br />
             </h1>
           </div>
 
