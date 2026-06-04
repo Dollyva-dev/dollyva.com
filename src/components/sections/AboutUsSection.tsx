@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -121,7 +122,7 @@ export function AboutUsSection() {
     <section
       ref={containerRef}
       id="about-us"
-      className="w-full bg-transparent overflow-x-hidden pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
+      className="w-full bg-transparent overflow-x-clip pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
@@ -225,12 +226,11 @@ export function AboutUsSection() {
               We approach client projects with the exact same dedication, strategy, and teamwork that brought us together in the first place.
             </p>
           </div>
-          <Link
+          <AnimatedButton
             href="/#contact"
-            className="shrink-0 rounded-full bg-zinc-950 px-6 py-3.5 text-base font-bold uppercase tracking-wider text-white transition-transform hover:scale-105"
-          >
-            Let&apos;s Build Together
-          </Link>
+            text="Let's Build Together"
+            className="bg-zinc-950 px-6 py-3.5 text-base uppercase tracking-wider"
+          />
         </div>
 
       </div>

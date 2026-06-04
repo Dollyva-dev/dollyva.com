@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -116,7 +117,7 @@ export function ServicesSection() {
     <section
       ref={containerRef}
       id="services-page"
-      className="w-full bg-transparent overflow-x-hidden pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
+      className="w-full bg-transparent overflow-x-clip pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
@@ -247,12 +248,12 @@ export function ServicesSection() {
               and technical recommendations.
             </p>
           </div>
-          <Link
+          <AnimatedButton
             href="/#contact"
-            className="shrink-0 rounded-full bg-white px-6 py-3.5 text-base font-bold uppercase tracking-wider text-zinc-950 transition-transform hover:scale-105 hover:bg-zinc-100"
-          >
-            Get In Touch
-          </Link>
+            text="Get In Touch"
+            variant="light"
+            className="bg-white px-6 py-3.5 text-base uppercase tracking-wider"
+          />
         </div>
 
       </div>

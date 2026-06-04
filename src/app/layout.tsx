@@ -34,11 +34,11 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
       style={{ backgroundColor: '#ffffff' }}
     >
-      <body className="min-h-full flex flex-col bg-white overflow-x-hidden" style={{ backgroundColor: '#ffffff' }}>
+      <body className="min-h-full flex flex-col bg-white overflow-x-clip" style={{ backgroundColor: '#ffffff' }}>
         <Scene3DWrapper />
         <SmoothScroll>
           {/* Changed bg-zinc-50 to bg-transparent so the 3D scene is visible underneath */}
-          <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-20 overflow-x-hidden">
+          <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-20 overflow-x-clip">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
