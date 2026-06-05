@@ -11,13 +11,13 @@ if (typeof window !== "undefined") {
 }
 
 const teamMembers = [
-  { id: "ui", role: "UI/UX Design", name: "Kavindu", x: -3872, y: 7856, w: 1906, h: 2489, photo: "/members/kavindu.jpg", quote: "Design is not just what it looks like and feels like. Design is how it works." },
-  { id: "web", role: "Web Development", name: "Manodya", x: 3781, y: 7856, w: 2008, h: 2210, photo: "/members/manodya.jpg", quote: "Code is like humor. When you have to explain it, it's bad." },
-  { id: "mobile", role: "Mobile Development", name: "Shalitha", x: -2340, y: 8074, w: 2056, h: 2794, photo: "/members/shalitha.jpg", quote: "Innovation distinguishes between a leader and a follower." },
-  { id: "ai", role: "AI Engineering", name: "Charana", x: 2358, y: 8074, w: 1402, h: 2646, photo: "/members/charana.jpg", quote: "The best way to predict the future is to invent it." },
-  { id: "qa", role: "QA Lead", name: "Kaveesha", x: -1399, y: 8372, w: 1373, h: 2827, photo: "/members/kaveesha.jpg", quote: "Quality isn't a final step in the process—it's a standard we uphold from the very beginning." },
-  { id: "social", role: "Social Media", name: "Vibath", x: 1247, y: 8372, w: 2136, h: 2565, photo: "/members/vibath.jpg", quote: "Content is fire; social media is gasoline." },
-  { id: "da", role: "Data Analysis", name: "Theekshana", x: -73, y: 8528, w: 1819, h: 2547, photo: "/members/theekshana.jpg", quote: "Without data, you're just another person with an opinion." },
+  { id: "ui", role: "Wordpress | Cybersecurity", name: "Kavindu", x: -3872, y: 7856, w: 1906, h: 2489, photo: "/members/kavindu.jpg", quote: "Design is not just what it looks like and feels like. Design is how it works.", github: "https://github.com/KavinduHarendra", linkedin: "https://www.linkedin.com/in/kavindu-harendra-liyanage/" },
+  { id: "web", role: "SE | Mobile App dev", name: "Manodya", x: 3781, y: 7856, w: 2008, h: 2210, photo: "/members/manodya.jpg", quote: "I can smoothly animate a website's scroll, but my actual life transitions are completely unrendered", github: "https://github.com/Man0dya", linkedin: "https://www.linkedin.com/in/manodyadissanayake/" },
+  { id: "mobile", role: "Mobile App Dev | AI", name: "Shalitha", x: -2340, y: 8074, w: 2056, h: 2794, photo: "/members/shalitha.jpg", quote: "Innovation distinguishes between a leader and a follower.", github: "https://github.com/Shalitha03", linkedin: "https://www.linkedin.com/in/shalitha-karunarathna-2b72a62b4" },
+  { id: "ai", role: "SE | AI", name: "Charana", x: 2358, y: 8074, w: 1402, h: 2646, photo: "/members/charana.jpg", quote: "I train machine learning models and still can't predict where the enemy sniper is", github: "https://github.com/Charanagit", linkedin: "https://www.linkedin.com/in/charana-munasinghe/" },
+  { id: "qa", role: "QA | BA", name: "Kaveesha", x: -1399, y: 8372, w: 1373, h: 2827, photo: "/members/kaveesha.jpg", quote: "Quality isn't a final step in the process—it's a standard we uphold from the very beginning.", github: "https://github.com/kaveesha33", linkedin: "https://www.linkedin.com/in/kaveesha-bandara/" },
+  { id: "social", role: "Social Media | SE", name: "Vibath", x: 1247, y: 8372, w: 2136, h: 2565, photo: "/members/vibath.jpg", quote: "Content is fire; social media is gasoline.", github: "https://github.com/Vibath", linkedin: "https://www.linkedin.com/in/vibath-jayasundara/" },
+  { id: "da", role: "SE | UI/UX", name: "Theekshana", x: -73, y: 8528, w: 1819, h: 2547, photo: "/members/theekshana.jpg", quote: "I create responsive applications, but my crush remains unresponsive", github: "https://github.com/TheekshR", linkedin: "https://www.linkedin.com/in/theekshana-rathnayake/" },
 ];
 
 const MIN_LEFT = -4825;
@@ -93,7 +93,7 @@ export function TeamPhotosSection() {
                   />
                   
                   {/* Tooltip Popup */}
-                  <div className="absolute top-[10%] left-1/2 -translate-x-1/2 -translate-y-full opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-0">
+                  <div className="absolute top-[10%] left-1/2 -translate-x-1/2 -translate-y-full opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50 pb-6">
                     <div className="w-[340px] bg-white text-zinc-950 p-6 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] border border-zinc-100 whitespace-normal transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300">
                       
                       <div className="flex items-center gap-5 mb-5">
@@ -103,14 +103,28 @@ export function TeamPhotosSection() {
                           className="w-[4.5rem] h-[4.5rem] rounded-full object-cover shrink-0 shadow-inner" 
                         />
                         <div className="flex-1 self-end border-b border-zinc-400 pb-2">
-                          <h4 className="text-2xl font-bold tracking-tight text-zinc-900">{member.name}</h4>
-                          <p className="text-base text-zinc-600 mt-1 font-medium">{member.role}</p>
+                          <div className="flex items-center justify-between">
+                            <h4 className="text-2xl font-bold tracking-tight text-zinc-900">{member.name}</h4>
+                            <div className="flex items-center gap-2.5">
+                              {member.github && (
+                                <a href={member.github} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-zinc-900 transition-colors focus:outline-none">
+                                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                                </a>
+                              )}
+                              {member.linkedin && (
+                                <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-[#0A66C2] transition-colors focus:outline-none">
+                                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-sm text-zinc-600 mt-1 font-medium">{member.role}</p>
                         </div>
                       </div>
                       
                       <div className="relative mt-2">
                         <span className="text-5xl font-serif font-black text-zinc-900 absolute -top-4 -left-1">“</span>
-                        <p className="text-[0.95rem] text-zinc-800 leading-snug pl-8 pt-1">
+                        <p className="text-[0.95rem] text-zinc-800 leading-snug pl-8 pt-1 mb-2">
                           {member.quote}
                         </p>
                       </div>
