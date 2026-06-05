@@ -1,15 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedButton } from "@/components/ui/AnimatedButton";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-// Register ScrollTrigger
-gsap.registerPlugin(ScrollTrigger);
 
 function FooterAnimatedLink({ link, index }: { link: { label: string; href: string }; index: number }) {
   const letters = link.label.split("");
@@ -21,20 +14,20 @@ function FooterAnimatedLink({ link, index }: { link: { label: string; href: stri
       <span className="text-xs lg:text-sm 2xl:text-base font-mono text-zinc-300 transition-colors group-hover:text-zinc-900">
         0{index + 1}
       </span>
-      <span className="relative flex h-[1.2em] items-center overflow-hidden">
+      <span className="relative flex overflow-hidden">
         {letters.map((letter, i) => (
           <span key={i} className="relative inline-block whitespace-pre">
             <span
               className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-900"
               style={{ transitionDelay: `${i * 0.015}s` }}
             >
-              {letter === " " ? "\u00A0" : letter}
+              {letter}
             </span>
             <span
               className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-500 italic"
               style={{ transitionDelay: `${i * 0.015}s` }}
             >
-              {letter === " " ? "\u00A0" : letter}
+              {letter}
             </span>
           </span>
         ))}
@@ -44,43 +37,12 @@ function FooterAnimatedLink({ link, index }: { link: { label: string; href: stri
 }
 
 export function Footer() {
-  const container = useRef(null);
-  const textRef = useRef(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".footer-letter",
-        { 
-          rotationX: -90, 
-          y: "50%", 
-          opacity: 0 
-        },
-        {
-          rotationX: 0,
-          y: "0%",
-          opacity: 1,
-          duration: 1.2,
-          stagger: 0.08,
-          ease: "back.out(1.2)",
-          scrollTrigger: {
-            trigger: textRef.current,
-            start: "top 90%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    },
-    { scope: container }
-  );
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <footer 
-      ref={container} 
       className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-white pt-16 2xl:pt-24 selection:bg-zinc-900 selection:text-white border-t border-zinc-100"
     >
       {/* 1. Top Section: Call to Action */}
@@ -166,12 +128,12 @@ export function Footer() {
       </div>
 
       {/* 3. Bottom Section: Grounded Massive Typography */}
-      <div className="w-full overflow-hidden [perspective:1000px]" ref={textRef}>
+      <div className="w-full overflow-hidden [perspective:1000px]">
         <h1 className="footer-massive-text flex w-full justify-between px-4 pb-2 text-[18vw] font-black uppercase leading-[0.75] tracking-tighter text-zinc-950 sm:px-8">
           {"DOLLYVA".split("").map((char, index) => (
             <span
               key={index}
-              className="footer-letter block origin-bottom will-change-transform"
+              className="footer-letter block origin-bottom"
               style={{ transformStyle: "preserve-3d" }}
             >
               {char}
