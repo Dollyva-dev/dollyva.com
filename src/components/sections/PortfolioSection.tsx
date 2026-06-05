@@ -69,6 +69,19 @@ export function PortfolioSection() {
 
       if (!rightItems.length) return;
 
+      // Load animation for intro
+      const loadTl = gsap.timeline({ paused: true });
+      loadTl.fromTo(
+        ".portfolio-hero-text",
+        { y: "100%", skewY: 3 },
+        { y: "0%", skewY: 0, duration: 1.2, ease: "power4.out", stagger: 0.15 }
+      ).fromTo(
+        ".portfolio-hero-desc",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+        "-=0.8"
+      );
+
       // Master ScrollTrigger setup to pin the section
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -143,6 +156,15 @@ export function PortfolioSection() {
             sequenceOffset + 0.1 // Staggered delay for text reveal balance
           );
       });
+
+      const handleAppLoaded = () => {
+        loadTl.play();
+      };
+      window.addEventListener("app-loaded", handleAppLoaded);
+
+      return () => {
+        window.removeEventListener("app-loaded", handleAppLoaded);
+      };
     },
     { scope: container }
   );
@@ -158,31 +180,37 @@ export function PortfolioSection() {
           ========================================================= */}
       <div
         ref={introBlockRef}
-        className="absolute inset-0 w-full h-full flex flex-col justify-center px-6 md:px-24 z-30 pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full pt-32 pb-24 z-30 pointer-events-none select-none"
       >
-        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-          
-          {/* Main Large Typography Statement */}
-          <div className="md:col-span-8">
-            <span className="font-serif italic text-xl md:text-2xl text-zinc-400 block mb-4">
-              Selected Output
-            </span>
-            <h2 className="text-5xl sm:text-7xl md:text-[5.5rem] font-medium tracking-tighter text-zinc-950 leading-[0.9] text-balance">
-              Proof that details <br />
-              <span className="text-zinc-400 font-serif italic font-normal">make the brand,</span> <br />
-              not the budget.
-            </h2>
-          </div>
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="w-full max-w-5xl">
+          <h1 className="text-5xl sm:text-7xl md:text-[6.5rem] font-semibold tracking-tighter text-zinc-950 leading-[0.9]">
+            <div className="overflow-hidden pb-2">
+              <span className="portfolio-hero-text block transform-gpu">Proof that details</span>
+            </div>
+            <div className="overflow-hidden pb-2">
+              <span className="portfolio-hero-text block transform-gpu">make the brand,</span>
+            </div>
+            <div className="overflow-hidden pb-2">
+              <span className="portfolio-hero-text block transform-gpu">not the budget.</span>
+            </div>
+          </h1>
 
-          {/* Asymmetric Elegant Side Block Description */}
-          <div className="md:col-span-4 md:pb-4">
-            <p className="text-zinc-500 font-medium text-lg leading-relaxed text-pretty md:border-l md:border-zinc-200 md:pl-6">
-              We leave no safe choices on the table. Every digital layout is an uncompromised execution of high-end style, cinematic precision, and functional edge.
-            </p>
+          <div className="portfolio-hero-desc mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-start opacity-0">
+            <div className="md:col-span-8">
+              <p className="text-xl sm:text-2xl font-medium leading-relaxed text-zinc-800 text-pretty">
+                We leave no safe choices on the table. Every digital layout is an uncompromised execution of high-end style, cinematic precision, and functional edge.
+              </p>
+            </div>
+            <div className="md:col-span-4 md:pt-2">
+              <p className="text-base text-zinc-500 leading-relaxed border-l border-zinc-200 pl-6 text-pretty">
+                Explore our selected projects showcasing robust functionality merged with striking, boundary-pushing aesthetics.
+              </p>
+            </div>
           </div>
-
         </div>
       </div>
+    </div>
 
       {/* =========================================================
           2. THE PORTFOLIO SLIDES (Main Content Wrapper)
