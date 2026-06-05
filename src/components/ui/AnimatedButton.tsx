@@ -1,0 +1,75 @@
+"use client";
+
+import Link from "next/link";
+import React from "react";
+
+interface AnimatedButtonProps {
+  text: string;
+  href?: string;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  className?: string;
+  type?: "button" | "submit" | "reset";
+  variant?: "dark" | "light"; // dark = dark bg, light = light bg
+}
+
+export function AnimatedButton({ 
+  text, 
+  href, 
+  onClick, 
+  className = "", 
+  type = "button",
+  variant = "dark" 
+}: AnimatedButtonProps) {
+  const letters = text.split("");
+  
+  const isDark = variant === "dark";
+  const wipeClass = isDark ? "bg-white" : "bg-zinc-950";
+  const defaultTextClass = isDark ? "text-white" : "text-zinc-950";
+  const hoverTextClass = isDark ? "text-zinc-900" : "text-white";
+
+  const content = (
+    <>
+      {/* Background Wipe: Scales up from the bottom */}
+      <div className={`absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 ${wipeClass} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100`}></div>
+
+      {/* Text Container */}
+      <span className="relative z-10 flex overflow-hidden">
+        {letters.map((letter, i) => (
+          <span key={i} className="relative inline-block">
+            {/* Original text - Pushed out the top */}
+            <span
+              className={`inline-block ${defaultTextClass} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full`}
+              style={{ transitionDelay: `${i * 0.02}s` }}
+            >
+              {letter === " " ? "\u00A0" : letter}
+            </span>
+
+            {/* Hover text - Pulled up from the bottom */}
+            <span
+              className={`absolute left-0 top-0 inline-block translate-y-full ${hoverTextClass} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0`}
+              style={{ transitionDelay: `${i * 0.02}s` }}
+            >
+              {letter === " " ? "\u00A0" : letter}
+            </span>
+          </span>
+        ))}
+      </span>
+    </>
+  );
+
+  const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent group-hover:border-zinc-950 ${className}`;
+
+  if (href) {
+    return (
+      <Link href={href} onClick={onClick as any} className={baseClasses}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button type={type} onClick={onClick as any} className={baseClasses}>
+      {content}
+    </button>
+  );
+}

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -50,12 +51,11 @@ export function AboutUsSection() {
 
   useGSAP(
     () => {
-      // Clear previous triggers if any
       ScrollTrigger.getAll().forEach((st) => {
         if (st.vars.id && st.vars.id.startsWith("about-")) st.kill();
       });
 
-      // 1. Hero Text Load-in Animation
+      // Hero Load Animation
       const tlHero = gsap.timeline();
       tlHero.fromTo(
         ".about-hero-title",
@@ -68,8 +68,7 @@ export function AboutUsSection() {
         "-=0.8"
       );
 
-      // 2. Big Typography Scroll Scale Animation
-      // The hero heading scales down and fades in/out beautifully based on scroll
+      // Hero Scale on Scroll
       if (heroHeadingRef.current) {
         gsap.fromTo(
           heroHeadingRef.current,
@@ -89,7 +88,7 @@ export function AboutUsSection() {
         );
       }
 
-      // 3. Narrative Timeline Highlights
+      // Timeline Item Animations
       const storyItems = gsap.utils.toArray<HTMLElement>(".story-item");
       storyItems.forEach((item) => {
         const q = gsap.utils.selector(item);
@@ -102,38 +101,18 @@ export function AboutUsSection() {
         const tlItem = gsap.timeline({
           scrollTrigger: {
             trigger: item,
-            start: "top 65%", // Trigger as the item rolls into the lower-middle screen
-            end: "bottom 35%", // Reset/fade back as it rolls off the top-middle screen
+            start: "top 65%",
+            end: "bottom 35%",
             toggleActions: "play reverse play reverse",
             id: `about-story-item-${item.id}`,
           },
         });
 
-        tlItem.to(
-          numberLabel,
-          { color: "#18181b", scale: 1.1, duration: 0.4, ease: "power2.out" },
-          0
-        )
-        .to(
-          contentHeader,
-          { color: "#09090b", y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
-          0
-        )
-        .to(
-          contentText,
-          { color: "#27272a", opacity: 1, duration: 0.5, ease: "power2.out" },
-          0.1
-        )
-        .to(
-          timelineNode,
-          { scale: 1.4, backgroundColor: "#09090b", borderColor: "#09090b", duration: 0.4, ease: "power2.out" },
-          0
-        )
-        .to(
-          timelineLine,
-          { scaleY: 1, backgroundColor: "#09090b", duration: 0.6, ease: "power2.out" },
-          0
-        );
+        tlItem.to(numberLabel, { color: "#18181b", scale: 1.1, duration: 0.4, ease: "power2.out" }, 0)
+          .to(contentHeader, { color: "#09090b", y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
+          .to(contentText, { color: "#27272a", opacity: 1, duration: 0.5, ease: "power2.out" }, 0.1)
+          .to(timelineNode, { scale: 1.4, backgroundColor: "#09090b", borderColor: "#09090b", duration: 0.4, ease: "power2.out" }, 0)
+          .to(timelineLine, { scaleY: 1, backgroundColor: "#09090b", duration: 0.6, ease: "power2.out" }, 0);
       });
     },
     { scope: containerRef }
@@ -143,31 +122,19 @@ export function AboutUsSection() {
     <section
       ref={containerRef}
       id="about-us"
-      className="w-full bg-transparent overflow-x-hidden pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
+      className="w-full bg-transparent overflow-x-clip pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
-        {/* ==========================================
-            1. ABOUT US EDITORIAL HERO
-            ========================================== */}
+        {/* Hero Section */}
         <div ref={heroTextWrapperRef} className="w-full max-w-5xl mb-24 md:mb-36">
-          <div className="overflow-hidden px-4 -mx-4 mb-6">
-            <div className="about-hero-title flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-900 animate-pulse" />
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 font-semibold">
-                Who We Are &mdash; Meet Dollyva
-              </span>
-            </div>
-          </div>
-
           <div className="overflow-hidden px-4 -mx-4 pb-4">
             <h1
               ref={heroHeadingRef}
-              className="about-hero-title pl-2 sm:pl-3 text-5xl sm:text-7xl md:text-[6.5rem] font-medium tracking-tighter text-zinc-950 leading-[0.9] text-balance transform-gpu"
+              className="about-hero-title pl-2 sm:pl-3 text-5xl sm:text-7xl md:text-[6.5rem] font-semibold tracking-tighter text-zinc-950 leading-[0.9] text-balance transform-gpu"
             >
-              Building Digital <br />
-              Experiences That <br />
-              <span className="font-serif italic font-normal text-zinc-400">Inspire Growth.</span>
+              Where Vision<br />
+              Meets Execution
             </h1>
           </div>
 
@@ -189,16 +156,14 @@ export function AboutUsSection() {
           </div>
         </div>
 
-        {/* ==========================================
-            2. OUR STORY TIMELINE NARRATIVE
-            ========================================== */}
+        {/* ==================== OUR STORY TIMELINE ==================== */}
         <div className="w-full mt-12 md:mt-24 border-t border-zinc-100 pt-16 md:pt-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
-            {/* Sticky Sidebar Info */}
-            <div className="lg:col-span-4 lg:sticky lg:top-32 mb-12 lg:mb-0">
+            {/* Sticky Left Sidebar */}
+            <div className="lg:col-span-4 lg:sticky lg:top-32 self-start mb-12 lg:mb-0">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
-                The Narrative
+                THE NARRATIVE
               </h2>
               <h3 className="text-4xl md:text-5xl font-semibold tracking-tighter text-zinc-950">
                 Our Story.
@@ -208,10 +173,10 @@ export function AboutUsSection() {
               </p>
             </div>
 
-            {/* Scrolling Timeline Items */}
+            {/* Scrollable Right Timeline */}
             <div className="lg:col-span-8 flex flex-col relative pl-8 sm:pl-16">
               
-              {/* Vertical Timeline Guide Line */}
+              {/* Vertical Timeline Line */}
               <div className="absolute left-[9px] sm:left-[25px] top-4 bottom-4 w-[2px] bg-zinc-100 z-0" />
 
               {storySteps.map((step, index) => (
@@ -219,15 +184,15 @@ export function AboutUsSection() {
                   key={step.number}
                   className="story-item relative mb-20 md:mb-32 last:mb-0 flex flex-col items-start z-10"
                 >
-                  {/* Pinned Marker Node */}
+                  {/* Timeline Node */}
                   <div className="absolute -left-[31px] sm:-left-[47px] top-1 flex flex-col items-center">
-                    <div className="timeline-node w-5 h-5 rounded-full bg-zinc-100 border-2 border-zinc-200 z-10 transition-transform duration-300 scale-100" />
+                    <div className="timeline-node w-5 h-5 rounded-full bg-zinc-100 border-2 border-zinc-200 z-10 transition-transform duration-300" />
                     {index < storySteps.length - 1 && (
                       <div className="timeline-line w-[2px] h-20 bg-zinc-100 origin-top transform-gpu scale-y-0" />
                     )}
                   </div>
 
-                  {/* Header containing number and phase name */}
+                  {/* Step Header */}
                   <div className="flex items-center gap-4 mb-3 sm:mb-4 select-none">
                     <span className="number-label text-base font-bold text-zinc-400 font-mono transition-colors duration-300">
                       {step.number}
@@ -237,7 +202,7 @@ export function AboutUsSection() {
                     </span>
                   </div>
 
-                  {/* Main Story Content */}
+                  {/* Content */}
                   <h4 className="content-header text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-zinc-300 opacity-60 transition-all duration-300 mb-4 sm:mb-6 text-balance">
                     {step.title}
                   </h4>
@@ -251,9 +216,7 @@ export function AboutUsSection() {
           </div>
         </div>
 
-        {/* ==========================================
-            3. BACK TO WORK CTA
-            ========================================== */}
+        {/* CTA Section */}
         <div className="w-full mt-32 md:mt-48 rounded-[2.5rem] bg-zinc-50 border border-zinc-200/50 p-8 sm:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="max-w-xl">
             <h3 className="text-3xl font-semibold tracking-tight text-zinc-950">
@@ -263,12 +226,11 @@ export function AboutUsSection() {
               We approach client projects with the exact same dedication, strategy, and teamwork that brought us together in the first place.
             </p>
           </div>
-          <Link
+          <AnimatedButton
             href="/#contact"
-            className="shrink-0 rounded-full bg-zinc-950 px-6 py-3.5 text-base font-bold uppercase tracking-wider text-white transition-transform hover:scale-105"
-          >
-            Let&apos;s Build Together
-          </Link>
+            text="Let's Build Together"
+            className="bg-zinc-950 px-6 py-3.5 text-base uppercase tracking-wider"
+          />
         </div>
 
       </div>

@@ -4,7 +4,43 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
 
+
+
+function AnimatedHeaderLink({ label, href }: { label: string; href: string }) {
+  const letters = label.split("");
+
+  return (
+    <Link
+      href={href}
+      className="group relative inline-flex overflow-hidden rounded-full px-3 py-2 text-base font-medium text-zinc-600 transition-colors hover:bg-zinc-100"
+    >
+      <span className="relative flex overflow-hidden">
+        {letters.map((letter, i) => (
+          <span key={i} className="relative inline-block whitespace-pre">
+            <span
+              className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+              style={{ transitionDelay: `${i * 0.015}s` }}
+            >
+              {letter}
+            </span>
+            <span
+              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-900"
+              style={{ transitionDelay: `${i * 0.015}s` }}
+            >
+              {letter}
+            </span>
+          </span>
+        ))}
+      </span>
+    </Link>
+  );
+}
+
+// ==========================================
+// 2. Main Header Component
+// ==========================================
 export function Header() {
   const [isHovered, setIsHovered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,18 +52,11 @@ export function Header() {
     setIsLogoArrived(false);
   }, [pathname]);
 
-  const navItems = [
-    { label: "About", href: "/about#about-page-section" },
-    { label: "Features", href: "/features" },
-    { label: "Services", href: "/services" },
-    { label: "Portfolio", href: "/portfolio" },
-  ];
-
   // Track scroll position to determine if we've left the hero section
   useEffect(() => {
     const handleScroll = () => {
       // Shrinks when the user scrolls past 50px
-      setIsScrolled(window.scrollY > 50); 
+      setIsScrolled(window.scrollY > 50);
     };
 
     const handleLogoArrived = () => {
@@ -36,7 +65,7 @@ export function Header() {
 
     window.addEventListener("scroll", handleScroll);
     window.addEventListener("logo-arrived", handleLogoArrived);
-    
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("logo-arrived", handleLogoArrived);
@@ -84,19 +113,20 @@ export function Header() {
         }`}
       >
         <div className="flex flex-1 items-center justify-center gap-1 sm:gap-2">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              className="rounded-full px-3 py-2 text-base font-medium text-zinc-600 transition-all hover:bg-zinc-100 hover:text-zinc-900"
-              href={item.href}
-            >
-              {item.label}
-            </Link>
+          {[
+            { label: "Meet the Team", href: "/about" },
+            { label: "Services", href: "/services" },
+            { label: "Portfolio", href: "/portfolio" },
+          ].map((item) => (
+            <AnimatedHeaderLink key={item.label} label={item.label} href={item.href} />
           ))}
         </div>
 
-        <Link
+        {/* Integrated Animated Button */}
+        <AnimatedButton
+          text="Let's Talk"
           href="/#contact"
+          className="bg-zinc-900 px-5 py-2.5"
           onClick={(e) => {
             if (pathname === "/") {
               // Trigger animation manually since template won't remount
@@ -106,10 +136,7 @@ export function Header() {
               setIsLogoArrived(false);
             }
           }}
-          className="shrink-0 whitespace-nowrap rounded-full bg-zinc-900 px-5 py-2.5 text-base font-bold text-white transition-transform hover:scale-105"
-        >
-          Let&apos;s Talk
-        </Link>
+        />
       </nav>
     </header>
   );

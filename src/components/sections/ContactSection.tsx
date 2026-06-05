@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
 
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
@@ -206,13 +207,11 @@ export function ContactSection() {
           </div>
 
           <div className="mt-4 flex justify-center w-full">
-            <button
+            <AnimatedButton
               type="submit"
-              className="group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-full bg-zinc-950 px-10 text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-105 hover:shadow-xl hover:shadow-zinc-900/20"
-            >
-              <span className="relative z-10">Send Message</span>
-              <div className="absolute inset-0 h-full w-full scale-x-0 origin-left bg-zinc-800 transition-transform duration-300 ease-out group-hover:scale-x-100" />
-            </button>
+              text="Send Message"
+              className="h-14 bg-zinc-950 px-10 text-sm uppercase tracking-wider"
+            />
           </div>
 
         </form>
