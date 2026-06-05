@@ -154,9 +154,9 @@ export function Footer() {
           
           <div className="mt-auto flex flex-col gap-3 text-left md:text-right 2xl:gap-5">
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs lg:text-sm 2xl:text-base font-medium text-zinc-500 md:justify-end">
-              <Link href="/privacy" className="transition-colors hover:text-zinc-900">Privacy Policy</Link>
+              <Link href="/privacy-policy" className="transition-colors hover:text-zinc-900">Privacy Policy</Link>
               <span className="text-zinc-300 hidden md:inline">•</span>
-              <Link href="/terms" className="transition-colors hover:text-zinc-900">Terms of Service</Link>
+              <Link href="/terms-and-conditions" className="transition-colors hover:text-zinc-900">Terms and Conditions</Link>
             </div>
             <p className="text-xs lg:text-sm 2xl:text-base text-zinc-400 font-medium">
               &copy; {new Date().getFullYear()} Dollyva. All rights reserved.
