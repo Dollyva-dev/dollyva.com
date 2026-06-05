@@ -2,11 +2,9 @@ export function AboutSection() {
   return (
     <section id="about" className="w-full bg-transparent">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-6 py-24 sm:py-32">
-        <h2 className="text-2xl font-semibold tracking-tight text-black">About</h2>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-zinc-600">
-          Each section of this page lives in its own file under <span className="font-medium">src/components/sections</span>,
-          so you can copy, delete, or rearrange sections when starting a new project.
-          dollyva.com is built with Next.js and Tailwind CSS, and this starter template is open source on{" "}
+        <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter text-zinc-900 text-center">About.</h2>
+        <p className="mt-8 max-w-3xl text-center text-lg font-medium leading-relaxed text-zinc-500 sm:text-xl text-pretty">
+          Dollyva is a digital solutions company focused on helping businesses transform ideas into impactful digital products. We combine creativity, technology, and innovation to deliver solutions that drive growth, improve efficiency, and create meaningful user experiences.
         </p>
       </div>
     </section>
