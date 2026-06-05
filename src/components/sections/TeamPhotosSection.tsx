@@ -11,12 +11,12 @@ if (typeof window !== "undefined") {
 }
 
 const teamMembers = [
-  { id: "ui", role: "Wordpress | Cybersecurity", name: "Kavindu", x: -3872, y: 7856, w: 1906, h: 2489, photo: "/members/kavindu.jpg", quote: "Design is not just what it looks like and feels like. Design is how it works.", github: "https://github.com/KavinduHarendra", linkedin: "https://www.linkedin.com/in/kavindu-harendra-liyanage/" },
+  { id: "ui", role: "Wordpress | Cybersecurity", name: "Kavindu", x: -3872, y: 7856, w: 1906, h: 2489, photo: "/members/kavindu.jpg", quote: "I build a secure web platforms, but still can't hold a single angle in ranked", github: "https://github.com/KavinduHarendra", linkedin: "https://www.linkedin.com/in/kavindu-harendra-liyanage/" },
   { id: "web", role: "SE | Mobile App dev", name: "Manodya", x: 3781, y: 7856, w: 2008, h: 2210, photo: "/members/manodya.jpg", quote: "I can smoothly animate a website's scroll, but my actual life transitions are completely unrendered", github: "https://github.com/Man0dya", linkedin: "https://www.linkedin.com/in/manodyadissanayake/" },
-  { id: "mobile", role: "Mobile App Dev | AI", name: "Shalitha", x: -2340, y: 8074, w: 2056, h: 2794, photo: "/members/shalitha.jpg", quote: "Innovation distinguishes between a leader and a follower.", github: "https://github.com/Shalitha03", linkedin: "https://www.linkedin.com/in/shalitha-karunarathna-2b72a62b4" },
+  { id: "mobile", role: "Mobile App Dev | AI", name: "Shalitha", x: -2340, y: 8074, w: 2056, h: 2794, photo: "/members/shalitha.jpg", quote: "I slap the bass, I slap the keyboard when my code won't compile", github: "https://github.com/Shalitha03", linkedin: "https://www.linkedin.com/in/shalitha-karunarathna-2b72a62b4" },
   { id: "ai", role: "SE | AI", name: "Charana", x: 2358, y: 8074, w: 1402, h: 2646, photo: "/members/charana.jpg", quote: "I train machine learning models and still can't predict where the enemy sniper is", github: "https://github.com/Charanagit", linkedin: "https://www.linkedin.com/in/charana-munasinghe/" },
-  { id: "qa", role: "QA | BA", name: "Kaveesha", x: -1399, y: 8372, w: 1373, h: 2827, photo: "/members/kaveesha.jpg", quote: "Quality isn't a final step in the process—it's a standard we uphold from the very beginning.", github: "https://github.com/kaveesha33", linkedin: "https://www.linkedin.com/in/kaveesha-bandara/" },
-  { id: "social", role: "Social Media | SE", name: "Vibath", x: 1247, y: 8372, w: 2136, h: 2565, photo: "/members/vibath.jpg", quote: "Content is fire; social media is gasoline.", github: "https://github.com/Vibath", linkedin: "https://www.linkedin.com/in/vibath-jayasundara/" },
+  { id: "qa", role: "QA | BA", name: "Kaveesha", x: -1399, y: 8372, w: 1373, h: 2827, photo: "/members/kaveesha.jpg", quote: "I find flaws for a living and somehow miss the obvious ones in real life", github: "https://github.com/kaveesha33", linkedin: "https://www.linkedin.com/in/kaveesha-bandara/" },
+  { id: "social", role: "Social Media | SE", name: "Vibath", x: 1247, y: 8372, w: 2136, h: 2565, photo: "/members/vibath.jpg", quote: "I spend weeks crafting perfect designs and seconds getting bowled out in cricket", github: "https://github.com/Vibath", linkedin: "https://www.linkedin.com/in/vibath-jayasundara/" },
   { id: "da", role: "SE | UI/UX", name: "Theekshana", x: -73, y: 8528, w: 1819, h: 2547, photo: "/members/theekshana.jpg", quote: "I create responsive applications, but my crush remains unresponsive", github: "https://github.com/TheekshR", linkedin: "https://www.linkedin.com/in/theekshana-rathnayake/" },
 ];
 
@@ -112,7 +112,7 @@ export function TeamPhotosSection() {
                                 </a>
                               )}
                               {member.linkedin && (
-                                <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-[#0A66C2] transition-colors focus:outline-none">
+                                <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-[#000000] transition-colors focus:outline-none">
                                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                                 </a>
                               )}
