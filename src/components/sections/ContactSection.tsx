@@ -146,7 +146,7 @@ export function ContactSection() {
             </span>
 
             <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">and I want to build a product that</span>
+              <span className="relative z-10">I'm planning to build</span>
               <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
             </span>
 
@@ -173,7 +173,7 @@ export function ContactSection() {
             </span>
 
             <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">Let&apos;s discuss details at</span>
+              <span className="relative z-10">and I'm searching for the right team to make it happen. Reach me at</span>
               <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
             </span>
 
@@ -200,7 +200,7 @@ export function ContactSection() {
             </span>
 
             <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">to scale it out.</span>
+              <span className="relative z-10">and let's discuss how we can bring this vision to reality.</span>
               <span className="reveal-mask absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
             </span>
 
