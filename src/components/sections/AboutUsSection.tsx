@@ -56,7 +56,7 @@ export function AboutUsSection() {
       });
 
       // Hero Load Animation
-      const tlHero = gsap.timeline();
+      const tlHero = gsap.timeline({ paused: true });
       tlHero.fromTo(
         ".about-hero-title",
         { y: "60%", opacity: 0, skewY: 1.5 },
@@ -114,6 +114,15 @@ export function AboutUsSection() {
           .to(timelineNode, { scale: 1.4, backgroundColor: "#09090b", borderColor: "#09090b", duration: 0.4, ease: "power2.out" }, 0)
           .to(timelineLine, { scaleY: 1, backgroundColor: "#09090b", duration: 0.6, ease: "power2.out" }, 0);
       });
+
+      const handleAppLoaded = () => {
+        tlHero.play();
+      };
+      window.addEventListener("app-loaded", handleAppLoaded);
+
+      return () => {
+        window.removeEventListener("app-loaded", handleAppLoaded);
+      };
     },
     { scope: containerRef }
   );

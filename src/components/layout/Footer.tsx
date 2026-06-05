@@ -21,20 +21,20 @@ function FooterAnimatedLink({ link, index }: { link: { label: string; href: stri
       <span className="text-xs lg:text-sm 2xl:text-base font-mono text-zinc-300 transition-colors group-hover:text-zinc-900">
         0{index + 1}
       </span>
-      <span className="relative flex overflow-hidden">
+      <span className="relative flex h-[1.2em] items-center overflow-hidden">
         {letters.map((letter, i) => (
           <span key={i} className="relative inline-block whitespace-pre">
             <span
               className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-900"
               style={{ transitionDelay: `${i * 0.015}s` }}
             >
-              {letter}
+              {letter === " " ? "\u00A0" : letter}
             </span>
             <span
               className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-500 italic"
               style={{ transitionDelay: `${i * 0.015}s` }}
             >
-              {letter}
+              {letter === " " ? "\u00A0" : letter}
             </span>
           </span>
         ))}
