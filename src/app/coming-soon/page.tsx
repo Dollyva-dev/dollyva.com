@@ -33,38 +33,42 @@ export default function ComingSoonPage() {
     { scope: container }
   );
 
-  const text = "COMING SOON";
+  const words = ["COMING", "SOON"];
 
   return (
     <div 
       ref={container} 
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-white selection:bg-zinc-900 selection:text-white"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-white pt-20 lg:pt-0 selection:bg-zinc-900 selection:text-white"
     >
       {/* Background pattern */}
       <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
         {/* Animated Title */}
-        <h1 className="flex flex-wrap justify-center overflow-hidden text-6xl font-black uppercase tracking-tighter text-zinc-950 sm:text-8xl md:text-[8rem] lg:text-[12rem] leading-none">
-          {text.split("").map((char, index) => (
-            <span
-              key={index}
-              className={`char inline-block ${char === " " ? "w-[0.3em]" : ""}`}
-            >
-              {char}
+        <h1 className="flex flex-wrap justify-center overflow-hidden text-5xl sm:text-8xl md:text-[8rem] lg:text-[12rem] leading-none uppercase font-black tracking-tighter text-zinc-950">
+          {words.map((word, wordIndex) => (
+            <span key={wordIndex} className="inline-block whitespace-nowrap mr-[0.25em] last:mr-0">
+              {word.split("").map((char, charIndex) => (
+                <span
+                  key={charIndex}
+                  className="char inline-block"
+                >
+                  {char}
+                </span>
+              ))}
             </span>
           ))}
         </h1>
 
         {/* Subtitle */}
-        <div className="mt-8 sm:mt-12 overflow-hidden">
-          <p className="subtitle max-w-2xl text-lg font-medium leading-relaxed text-zinc-500 sm:text-xl md:text-2xl text-pretty">
+        <div className="mt-6 sm:mt-12 overflow-hidden">
+          <p className="subtitle max-w-2xl text-base sm:text-xl md:text-2xl font-medium leading-relaxed text-zinc-500 text-pretty">
             We are working on something extraordinary. Our portfolio is currently being curated to showcase our best work. Check back soon.
           </p>
         </div>
 
         {/* Action Button */}
-        <div className="action-btn mt-12 sm:mt-16">
+        <div className="action-btn mt-10 sm:mt-16">
           <AnimatedButton
             href="/"
             text="Return Home"
