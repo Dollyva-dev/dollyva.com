@@ -21,120 +21,129 @@ export function WhyDollyvaSection() {
 
   useGSAP(
     () => {
-      // Clear any previous triggers for fast refresh
-      ScrollTrigger.getAll().forEach(st => {
-        if (st.vars.id === "why-dollyva-main") st.kill();
-      });
+      const mm = gsap.matchMedia();
 
-      const items = gsap.utils.toArray<HTMLElement>(".reason-item");
-      if (!items.length || !headerWrapperRef.current || !container.current) return;
+      // Setup animations only for viewports >= 1024px (desktop/tablet landscape)
+      mm.add("(min-width: 1024px)", () => {
+        // Clear any previous triggers for fast refresh
+        ScrollTrigger.getAll().forEach(st => {
+          if (st.vars.id === "why-dollyva-main") st.kill();
+        });
 
-      const header = headerWrapperRef.current;
+        const items = gsap.utils.toArray<HTMLElement>(".reason-item");
+        if (!items.length || !headerWrapperRef.current || !container.current) return;
 
-      // Calculate the distance from its natural absolute top-left position to the center of the screen
-      const xOffset = window.innerWidth / 2 - (header.offsetLeft + header.offsetWidth / 2);
-      const yOffset = window.innerHeight / 2 - (header.offsetTop + header.offsetHeight / 2);
+        const header = headerWrapperRef.current;
 
-      // Calculate a dynamic scale so the text width takes up 75% of the screen width
-      const targetWidth = window.innerWidth * 0.75;
-      const calculatedScale = targetWidth / header.offsetWidth;
-      const initialScale = Math.max(1.5, Math.min(calculatedScale, 5));
+        // Calculate the distance from its natural absolute top-left position to the center of the screen
+        const xOffset = window.innerWidth / 2 - (header.offsetLeft + header.offsetWidth / 2);
+        const yOffset = window.innerHeight / 2 - (header.offsetTop + header.offsetHeight / 2);
 
-      // 1. Set the initial 3D states (Starting HUGE at the BOTTOM)
-      gsap.set(items, {
-        opacity: 0,
-        scale: 2.5,
-        y: "100%", // Starts down at the bottom of the screen
-        rotationX: -45, // Tilted back
-        transformOrigin: "center center -200px",
-      });
+        // Calculate a dynamic scale so the text width takes up 75% of the screen width
+        const targetWidth = window.innerWidth * 0.75;
+        const calculatedScale = targetWidth / header.offsetWidth;
+        const initialScale = Math.max(1.5, Math.min(calculatedScale, 5));
 
-      // 2. Create the scroll-tied timeline
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: "+=400%", // Pins the section for 4x the height of the screen (to accommodate entrance)
-          scrub: 1, // Smooth scrubbing tied to scrollbar
-          pin: true,
-          id: "why-dollyva-main",
-        },
-      });
-
-      // Part 1: Entrance (Header scales down & item 0 flies in)
-      tl.fromTo(header,
-        {
-          scale: initialScale,
-          x: xOffset,
-          y: yOffset,
-        },
-        {
-          scale: 1,
-          x: 0,
-          y: 0,
-          duration: 1,
-          ease: "power2.inOut",
-        }
-      );
-
-      tl.fromTo(items[0],
-        {
+        // 1. Set the initial 3D states (Starting HUGE at the BOTTOM)
+        gsap.set(items, {
           opacity: 0,
           scale: 2.5,
-          y: "100%",
-          rotationX: -45,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          y: "0%",
-          rotationX: 0,
-          duration: 1,
-          ease: "power2.inOut",
-        },
-        "<" // start together
-      );
+          y: "100%", // Starts down at the bottom of the screen
+          rotationX: -45, // Tilted back
+          transformOrigin: "center center -200px",
+        });
 
-      // 3. Sequence the bottom-to-top fly-through animations
-      items.forEach((item, i) => {
-        if (i < items.length - 1) {
-          // Animate the CURRENT item shrinking and floating UP into the ceiling
-          tl.to(
-            item,
-            {
-              opacity: 0,
-              scale: 0.4, // Shrinks away
-              y: "-100%", // Floats up to the top
-              rotationX: 45, // Tilts forward into the distance
-              duration: 1,
-              ease: "power2.inOut",
-            },
-            1 + i // starts after entrance phase
-          );
+        // 2. Create the scroll-tied timeline
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top top",
+            end: "+=400%", // Pins the section for 4x the height of the screen (to accommodate entrance)
+            scrub: 1, // Smooth scrubbing tied to scrollbar
+            pin: true,
+            id: "why-dollyva-main",
+          },
+        });
 
-          // Animate the NEXT item rising from the BOTTOM and scaling down to normal
-          tl.to(
-            items[i + 1],
-            {
-              opacity: 1,
-              scale: 1,
-              y: "0%", // Settles in the center
-              rotationX: 0,
-              duration: 1,
-              ease: "power2.inOut",
-            },
-            1 + i // starts after entrance phase
-          );
-        }
+        // Part 1: Entrance (Header scales down & item 0 flies in)
+        tl.fromTo(header,
+          {
+            scale: initialScale,
+            x: xOffset,
+            y: yOffset,
+          },
+          {
+            scale: 1,
+            x: 0,
+            y: 0,
+            duration: 1,
+            ease: "power2.inOut",
+          }
+        );
+
+        tl.fromTo(items[0],
+          {
+            opacity: 0,
+            scale: 2.5,
+            y: "100%",
+            rotationX: -45,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: "0%",
+            rotationX: 0,
+            duration: 1,
+            ease: "power2.inOut",
+          },
+          "<" // start together
+        );
+
+        // 3. Sequence the bottom-to-top fly-through animations
+        items.forEach((item, i) => {
+          if (i < items.length - 1) {
+            // Animate the CURRENT item shrinking and floating UP into the ceiling
+            tl.to(
+              item,
+              {
+                opacity: 0,
+                scale: 0.4, // Shrinks away
+                y: "-100%", // Floats up to the top
+                rotationX: 45, // Tilts forward into the distance
+                duration: 1,
+                ease: "power2.inOut",
+              },
+              1 + i // starts after entrance phase
+            );
+
+            // Animate the NEXT item rising from the BOTTOM and scaling down to normal
+            tl.to(
+              items[i + 1],
+              {
+                opacity: 1,
+                scale: 1,
+                y: "0%", // Settles in the center
+                rotationX: 0,
+                duration: 1,
+                ease: "power2.inOut",
+              },
+              1 + i // starts after entrance phase
+            );
+          }
+        });
+
+        // 4. Animate the bottom progress bar across the entire timeline
+        tl.fromTo(
+          ".scroll-progress",
+          { scaleX: 0 },
+          { scaleX: 1, duration: items.length, ease: "none" },
+          0
+        );
       });
 
-      // 4. Animate the bottom progress bar across the entire timeline
-      tl.fromTo(
-        ".scroll-progress",
-        { scaleX: 0 },
-        { scaleX: 1, duration: items.length, ease: "none" },
-        0
-      );
+      return () => {
+        mm.revert();
+      };
     },
     { scope: container }
   );
@@ -144,27 +153,30 @@ export function WhyDollyvaSection() {
     <section ref={container} id="why-dollyva" className="relative w-full bg-transparent">
       
       {/* The sticky container that locks to the screen */}
-      <div className="relative h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden [perspective:1000px]">
+      <div className="relative h-auto lg:h-[100svh] w-full flex flex-col items-center justify-start sm:justify-center overflow-hidden [perspective:1000px] pt-4 pb-12 lg:py-0">
         
-        {/* Section Header (match WhatWeDoSection) */}
-        <div ref={headerWrapperRef} className="absolute top-12 left-6 md:left-24 z-20 pointer-events-none transform-gpu flex items-center justify-center">
-          <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center">
+        {/* Section Header */}
+        <div 
+          ref={headerWrapperRef} 
+          className="relative lg:absolute top-0 lg:top-12 left-0 lg:left-24 z-20 flex items-center justify-center lg:justify-start w-full lg:w-auto mb-8 lg:mb-0"
+        >
+          <h2 className="text-5xl lg:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center text-center lg:text-left px-6 lg:px-0">
             Why Dollyva.
           </h2>
         </div>
 
         {/* 3D Typographic Items */}
-        <div className="relative flex w-full max-w-7xl items-center justify-center px-6">
+        <div className="relative flex flex-col lg:flex-row w-full max-w-7xl items-stretch lg:items-center justify-start lg:justify-center gap-8 lg:gap-0 px-6">
           {reasons.map((title, index) => (
             <div
               key={title}
-              className="reason-item absolute flex flex-col items-center text-center will-change-transform"
+              className="reason-item relative lg:absolute flex flex-col items-center text-center will-change-transform w-full mb-6 lg:mb-0"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <span className="mb-4 sm:mb-8 font-serif italic text-2xl sm:text-3xl md:text-4xl text-zinc-400">
+              <span className="mb-2 lg:mb-8 font-serif italic text-xl lg:text-4xl text-zinc-400">
                 0{index + 1}
               </span>
-              <h3 className="text-4xl sm:text-6xl md:text-[7rem] lg:text-[8rem] font-black uppercase tracking-tighter text-zinc-950 leading-[0.85] text-balance">
+              <h3 className="text-3xl md:text-6xl lg:text-[8rem] font-black uppercase tracking-tighter text-zinc-950 leading-[0.85] text-balance">
                 {title}
               </h3>
             </div>
@@ -172,7 +184,7 @@ export function WhyDollyvaSection() {
         </div>
 
         {/* Scroll Progress Indicator */}
-        <div className="absolute bottom-12 left-1/2 flex w-48 -translate-x-1/2 flex-col items-center gap-4 z-10">
+        <div className="hidden lg:flex absolute bottom-12 left-1/2 w-48 -translate-x-1/2 flex-col items-center gap-4 z-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
             Scroll to explore
           </span>

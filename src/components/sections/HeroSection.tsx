@@ -45,13 +45,13 @@ export function HeroSection() {
   return (
     <section 
       ref={container} 
-      className="relative w-full h-[100svh] flex flex-col items-center justify-center bg-transparent overflow-hidden selection:bg-zinc-900 selection:text-white"
+      className="relative w-full min-h-[70svh] lg:h-[100svh] py-16 lg:py-0 flex flex-col items-center justify-center bg-transparent overflow-hidden selection:bg-zinc-900 selection:text-white"
     >
-      {/* Main content wrapper - pt-12 shifts the optical center down slightly to accommodate your fixed header */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-12 flex flex-col items-center text-center">
+      {/* Main content wrapper - pt-6 on mobile/tablet, pt-12 on desktop to accommodate fixed header */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-6 lg:pt-12 flex flex-col items-center text-center">
         
         {/* Masking containers for reveal animation */}
-        <h1 className="flex flex-col items-center gap-2 text-balance text-6xl font-medium tracking-tighter text-zinc-950 sm:text-8xl md:text-[8.5rem] leading-none">
+        <h1 className="flex flex-col items-center gap-2 text-balance text-5xl font-medium tracking-tighter text-zinc-950 md:text-7xl lg:text-[8.5rem] leading-none">
           <div className="overflow-hidden pb-2">
             <span className="hero-text block leading-[0.85]">Ideas deserve</span>
           </div>
@@ -64,7 +64,7 @@ export function HeroSection() {
           </div>
         </h1>
 
-        <p className="hero-desc mt-8 max-w-xl text-pretty text-lg font-medium leading-relaxed text-zinc-500 sm:text-xl">
+        <p className="hero-desc mt-6 lg:mt-8 max-w-xl text-pretty text-lg font-medium leading-relaxed text-zinc-500 sm:text-xl">
           We create digital products that challenge expectations, inspire users, and accelerate growth.
         </p>
       </div>

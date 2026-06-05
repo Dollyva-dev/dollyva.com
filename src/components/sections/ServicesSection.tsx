@@ -90,68 +90,73 @@ export function ServicesSection() {
       // We no longer need the service-card load animation since they are off-screen initially
       
 
-      // Scroll-triggered animation for Process steps
-      gsap.fromTo(
-        ".process-step",
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ".process-section",
-            start: "top 50%",
-            id: "services-process",
-          },
+      const mm = gsap.matchMedia();
+
+      // Only run ScrollTrigger pinning and stagger animations on desktop (>= 1024px)
+      mm.add("(min-width: 1024px)", () => {
+        // Scroll-triggered animation for Process steps
+        gsap.fromTo(
+          ".process-step",
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: 0.15,
+            scrollTrigger: {
+              trigger: ".process-section",
+              start: "top 50%",
+              id: "services-process",
+            },
+          }
+        );
+
+        // Scroll-triggered animation for CTA Text
+        gsap.fromTo(
+          ".cta-hero-text",
+          { y: "110%", skewY: 2 },
+          {
+            y: "0%",
+            skewY: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power4.out",
+            scrollTrigger: {
+              trigger: ".services-cta-section",
+              start: "top 80%",
+              id: "services-cta-text",
+            },
+          }
+        );
+
+        // 3. Horizontal Scroll for Services
+        if (trackRef.current && horizontalScrollRef.current) {
+          const getScrollAmount = () => {
+            const items = document.querySelectorAll('.service-film-item');
+            if (!items.length) return 0;
+            const lastItem = items[items.length - 1] as HTMLElement;
+            // Calculate the right edge of the last item relative to the track
+            const currentRight = lastItem.offsetLeft + lastItem.offsetWidth;
+            // Translate so the right edge of the last item is exactly at the right edge of the window, plus 40px padding
+            return -(currentRight - window.innerWidth + 40);
+          };
+
+          gsap.to(trackRef.current, {
+            x: getScrollAmount,
+            ease: "none",
+            scrollTrigger: {
+              trigger: horizontalScrollRef.current,
+              start: "top top",
+              end: () => `+=${Math.abs(getScrollAmount())}`, // 1:1 scroll distance
+              pin: true,
+              scrub: 1,
+              id: "services-horizontal",
+              invalidateOnRefresh: true,
+            },
+          });
         }
-      );
-
-      // Scroll-triggered animation for CTA Text
-      gsap.fromTo(
-        ".cta-hero-text",
-        { y: "110%", skewY: 2 },
-        {
-          y: "0%",
-          skewY: 0,
-          duration: 1.2,
-          stagger: 0.15,
-          ease: "power4.out",
-          scrollTrigger: {
-            trigger: ".services-cta-section",
-            start: "top 80%",
-            id: "services-cta-text",
-          },
-        }
-      );
-
-      // 3. Horizontal Scroll for Services
-      if (trackRef.current && horizontalScrollRef.current) {
-        const getScrollAmount = () => {
-          const items = document.querySelectorAll('.service-film-item');
-          if (!items.length) return 0;
-          const lastItem = items[items.length - 1] as HTMLElement;
-          // Calculate the right edge of the last item relative to the track
-          const currentRight = lastItem.offsetLeft + lastItem.offsetWidth;
-          // Translate so the right edge of the last item is exactly at the right edge of the window, plus 40px padding
-          return -(currentRight - window.innerWidth + 40);
-        };
-
-        gsap.to(trackRef.current, {
-          x: getScrollAmount,
-          ease: "none",
-          scrollTrigger: {
-            trigger: horizontalScrollRef.current,
-            start: "top top",
-            end: () => `+=${Math.abs(getScrollAmount())}`, // 1:1 scroll distance
-            pin: true,
-            scrub: 1,
-            id: "services-horizontal",
-            invalidateOnRefresh: true,
-          },
-        });
-      }
+      });
 
       const handleAppLoaded = () => {
         tl.play();
@@ -160,6 +165,7 @@ export function ServicesSection() {
 
       return () => {
         window.removeEventListener("app-loaded", handleAppLoaded);
+        mm.revert();
       };
     },
     { scope: containerRef }
@@ -169,14 +175,14 @@ export function ServicesSection() {
     <section
       ref={containerRef}
       id="services-page"
-      className="w-full bg-transparent overflow-x-clip pt-32 pb-24 selection:bg-zinc-900 selection:text-white"
+      className="w-full bg-transparent overflow-x-clip pt-28 pb-12 lg:pt-32 lg:pb-24 selection:bg-zinc-900 selection:text-white"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
         {/* ==========================================
             1. SERVICES HERO
             ========================================== */}
-        <div className="w-full max-w-5xl mb-20 md:mb-32">
+        <div className="w-full max-w-5xl mb-12 lg:mb-32">
           <h1 className="text-5xl sm:text-7xl md:text-[6.5rem] font-semibold tracking-tighter text-zinc-950 leading-[0.9]">
             <div className="overflow-hidden pb-2">
               <span className="services-hero-title block transform-gpu">We turn complex</span>
@@ -207,11 +213,11 @@ export function ServicesSection() {
       </div>
 
       {/* ==========================================
-          2. SERVICES HORIZONTAL SCROLL (FILMSTRIP)
+          2. SERVICES HORIZONTAL SCROLL (FILMSTRIP) - DESKTOP ONLY (>= 1024px)
           ========================================== */}
       <div 
         ref={horizontalScrollRef} 
-        className="w-full h-[100svh] overflow-hidden bg-zinc-50 relative flex items-center border-y border-zinc-100"
+        className="hidden lg:flex w-full h-[100svh] overflow-hidden bg-zinc-50 relative items-center border-y border-zinc-100"
       >
         <div 
           ref={trackRef} 
@@ -254,6 +260,46 @@ export function ServicesSection() {
         </div>
       </div>
 
+      {/* ==========================================
+          MOBILE/TABLET VERTICAL SCROLL LAYOUT (< 1024px)
+          ========================================== */}
+      <div className="lg:hidden w-full bg-zinc-50 border-y border-zinc-100 py-16 px-6">
+        <div className="mx-auto max-w-3xl flex flex-col gap-8">
+          {services.map((service, index) => (
+            <div
+              key={service.title}
+              className="bg-white border border-zinc-200/60 rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between shadow-sm w-full"
+            >
+              <div>
+                <div className="text-4xl font-black tracking-tighter text-zinc-200 font-mono mb-4 select-none">
+                  0{index + 1}
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-sm sm:text-base text-zinc-500 leading-relaxed font-medium mb-6">
+                  {service.desc}
+                </p>
+              </div>
+
+              <div className="border-t border-zinc-100 pt-5">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 block mb-3 select-none">
+                  Core Focus
+                </span>
+                <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4">
+                  {service.techs.map((tech) => (
+                    <li key={tech} className="flex items-start gap-2 text-xs font-semibold text-zinc-800">
+                      <span className="text-zinc-300 font-mono text-[9px] mt-0.5 select-none">+</span>
+                      <span>{tech}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Re-open container for Process Section */}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
@@ -261,7 +307,7 @@ export function ServicesSection() {
             3. HOW WE WORK (PROCESS)
             ========================================== */}
         <div className="process-section w-full pt-16 md:pt-24">
-          <div className="w-full max-w-3xl mb-16 md:mb-24">
+          <div className="w-full max-w-3xl mb-12 lg:mb-24 text-center lg:text-left">
             <h2 className="text-5xl sm:text-7xl md:text-[6.5rem] font-medium tracking-tighter text-zinc-950 leading-[0.9]">
               How we build.
             </h2>
@@ -271,17 +317,17 @@ export function ServicesSection() {
             {processSteps.map((step) => (
               <div
                 key={step.num}
-                className="process-step group flex flex-col md:flex-row md:items-center justify-between py-12 md:py-16 border-t border-zinc-200 relative transform-gpu opacity-0"
+                className="process-step group flex flex-col md:flex-row md:items-center justify-between py-12 md:py-16 border-t border-zinc-200 relative transform-gpu opacity-100 lg:opacity-0"
               >
-                <div className="flex items-center gap-8 md:gap-16 w-full md:w-[55%]">
+                <div className="flex items-center gap-8 md:gap-16 w-full md:w-[55%] justify-center lg:justify-start">
                   <span className="text-4xl md:text-5xl font-mono font-bold text-zinc-300 group-hover:text-zinc-900 transition-colors duration-500 select-none">
                     {step.num}
                   </span>
-                  <h4 className="text-3xl md:text-4xl font-semibold text-zinc-950 tracking-tight group-hover:translate-x-3 transition-transform duration-500">
+                  <h4 className="text-3xl md:text-4xl font-semibold text-zinc-950 tracking-tight group-hover:translate-x-3 transition-transform duration-500 text-center lg:text-left">
                     {step.phase}
                   </h4>
                 </div>
-                <div className="w-full md:w-[45%] mt-6 md:mt-0 md:pl-8">
+                <div className="w-full md:w-[45%] mt-6 md:mt-0 md:pl-8 text-center lg:text-left">
                   <p className="text-base md:text-lg text-zinc-500 leading-relaxed font-medium text-pretty">
                     {step.detail}
                   </p>
@@ -295,8 +341,8 @@ export function ServicesSection() {
         {/* ==========================================
             4. SERVICES CTA
             ========================================== */}
-        <div className="services-cta-section w-full mt-16 md:mt-24 rounded-[2.5rem] bg-white border border-zinc-950 p-8 sm:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
-          <div className="max-w-3xl">
+        <div className="services-cta-section w-full mt-16 md:mt-24 rounded-[2.5rem] bg-white border border-zinc-950 p-8 sm:p-16 flex flex-col lg:flex-row items-center justify-between gap-12">
+          <div className="max-w-3xl text-center lg:text-left">
             <h3 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-zinc-950 leading-[0.9] text-balance">
               <div className="overflow-hidden pb-2">
                 <span className="cta-hero-text block leading-[0.85]">
@@ -304,7 +350,7 @@ export function ServicesSection() {
                 </span>
               </div>
             </h3>
-            <p className="mt-8 text-zinc-500 text-sm sm:text-base leading-relaxed font-medium max-w-xl">
+            <p className="mt-8 text-zinc-500 text-sm sm:text-base leading-relaxed font-medium max-w-xl mx-auto lg:mx-0">
               We offer free advisory consultation sessions to review project feasibility, timeline, 
               and technical recommendations.
             </p>
@@ -313,7 +359,7 @@ export function ServicesSection() {
             href="/#contact"
             text="Get In Touch"
             variant="dark"
-            className="bg-zinc-950 text-white px-8 py-4 text-base uppercase tracking-widest shrink-0"
+            className="bg-zinc-950 text-white px-8 py-4 text-base uppercase tracking-widest shrink-0 self-center lg:self-auto"
           />
         </div>
 

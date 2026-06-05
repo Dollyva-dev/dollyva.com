@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -25,34 +25,117 @@ const MIN_TOP = 6611.5;
 const TOTAL_WIDTH = 9610;
 const TOTAL_HEIGHT = 3190;
 
+function TeamMemberCard({ member }: { member: (typeof teamMembers)[number] }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  return (
+    <div 
+      className="w-full aspect-[2/3] [perspective:1000px] cursor-pointer"
+      onClick={() => setIsFlipped(!isFlipped)}
+    >
+      <div className={`relative w-full h-full transition-transform duration-700 transform-style-3d [transform-style:preserve-3d] ${isFlipped ? '[transform:rotateY(180deg)]' : ''}`}>
+        
+        {/* Front Side */}
+        <div className="absolute inset-0 [backface-visibility:hidden] bg-zinc-50 border border-zinc-100 rounded-[2rem] p-4 flex flex-col items-center justify-center shadow-sm">
+          <div className="w-full flex-1 flex items-center justify-center min-h-0 mb-3">
+            <img
+              src={`/team/${member.id}.svg`}
+              alt={member.role}
+              className="max-w-full max-h-full object-contain drop-shadow-md transform transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+          <div className="text-center">
+            <h4 className="text-lg font-bold tracking-tight text-zinc-900">{member.name}</h4>
+            <p className="text-xs text-zinc-500 font-medium mt-0.5">{member.role}</p>
+          </div>
+        </div>
+
+        {/* Back Side */}
+        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white border border-zinc-100 rounded-[2rem] p-5 flex flex-col justify-between shadow-md">
+          <div className="flex items-center gap-3 border-b border-zinc-100 pb-3">
+            <img 
+              src={member.photo} 
+              alt={member.name} 
+              className="w-12 h-12 rounded-full object-cover shrink-0 shadow-inner" 
+            />
+            <div className="flex-1 min-w-0">
+              <h4 className="text-base font-bold tracking-tight text-zinc-900 truncate">{member.name}</h4>
+              <p className="text-xs text-zinc-500 font-medium truncate">{member.role}</p>
+            </div>
+          </div>
+
+          <div className="relative flex-1 flex items-center justify-center my-3 min-h-0">
+            <span className="text-3xl font-serif font-black text-zinc-200 absolute -top-2 left-0 select-none">“</span>
+            <p className="text-xs text-zinc-700 leading-relaxed pl-5 font-medium text-center italic">
+              {member.quote}
+            </p>
+          </div>
+
+          <div className="flex justify-center gap-4 pt-1 border-t border-zinc-100">
+            {member.github && (
+              <a 
+                href={member.github} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-zinc-400 hover:text-zinc-900 transition-colors focus:outline-none p-1" 
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
+            )}
+            {member.linkedin && (
+              <a 
+                href={member.linkedin} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-zinc-400 hover:text-[#0A66C2] transition-colors focus:outline-none p-1" 
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+            )}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
 export function TeamPhotosSection() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      // Optional: Add some entry animation for the team members when they scroll into view
-      gsap.fromTo(
-        ".team-member-img",
-        { y: 100, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.2,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 75%",
-          },
-        }
-      );
+      const mm = gsap.matchMedia();
+
+      // Only run team entry animations on desktop (>= 1024px)
+      mm.add("(min-width: 1024px)", () => {
+        gsap.fromTo(
+          ".team-member-img",
+          { y: 100, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 75%",
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
     },
     { scope: containerRef }
   );
 
   return (
-    <section className="w-full relative py-24 overflow-hidden bg-transparent">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 mb-16 text-center">
+    <section className="w-full relative py-12 lg:py-24 overflow-hidden bg-transparent">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8 mb-8 lg:mb-16 text-center">
         <h2 className="text-sm font-semibold uppercase tracking-widest text-zinc-400 mb-4">
           The Faces Behind Dollyva
         </h2>
@@ -61,8 +144,8 @@ export function TeamPhotosSection() {
         </h3>
       </div>
       
-      {/* Container for the composition */}
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6">
+      {/* Desktop Canvas Layout (>= 1024px) */}
+      <div className="hidden lg:block w-full max-w-[1400px] mx-auto px-6">
         <div 
           ref={containerRef}
           className="relative w-full"
@@ -135,6 +218,15 @@ export function TeamPhotosSection() {
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Mobile/Tablet Grid Layout (< 1024px) */}
+      <div className="lg:hidden w-full max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+          {teamMembers.map((member) => (
+            <TeamMemberCard key={member.id} member={member} />
+          ))}
         </div>
       </div>
     </section>
