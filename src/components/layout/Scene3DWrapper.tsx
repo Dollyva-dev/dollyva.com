@@ -34,9 +34,22 @@ export function Scene3DWrapper() {
     };
   }, []);
 
-  // Avoid rendering during SSR/initial hydration or on screen widths < 1024px (mobile/tablet)
-  if (isLargeScreen === null || !isLargeScreen) {
+  // Avoid rendering during SSR/initial hydration
+  if (isLargeScreen === null) {
     return null;
+  }
+
+  // Render static background image on screen widths < 1024px (mobile/tablet)
+  if (!isLargeScreen) {
+    return (
+      <div 
+        className="fixed inset-0 z-10 pointer-events-none w-full h-full bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: "url('/mobile.png')",
+          backgroundSize: "140% auto"
+        }}
+      />
+    );
   }
 
   return <Scene3D />;
