@@ -10,6 +10,7 @@ interface AnimatedButtonProps {
   className?: string;
   type?: "button" | "submit" | "reset";
   variant?: "dark" | "light"; // dark = dark bg, light = light bg
+  disabled?: boolean;
 }
 
 export function AnimatedButton({ 
@@ -18,7 +19,8 @@ export function AnimatedButton({
   onClick, 
   className = "", 
   type = "button",
-  variant = "dark" 
+  variant = "dark",
+  disabled = false
 }: AnimatedButtonProps) {
   const letters = text.split("");
   
@@ -57,7 +59,9 @@ export function AnimatedButton({
     </>
   );
 
-  const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent group-hover:border-zinc-950 ${className}`;
+  const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent ${
+    disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : "group-hover:border-zinc-950"
+  } ${className}`;
 
   if (href) {
     return (
@@ -68,7 +72,7 @@ export function AnimatedButton({
   }
 
   return (
-    <button type={type} onClick={onClick as any} className={baseClasses}>
+    <button type={type} onClick={onClick as any} disabled={disabled} className={baseClasses}>
       {content}
     </button>
   );
