@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DOLLYVA",
+  title: "Dollyva",
   description: "Ideas deserve better than ordinary.",
 };
 
