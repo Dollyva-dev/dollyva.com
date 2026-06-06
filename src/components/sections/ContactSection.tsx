@@ -95,6 +95,26 @@ export function ContactSection() {
         tl.to({}, { duration: 0.5 });
       });
 
+      // Mobile & Tablet scroll animations (< 1024px)
+      mm.add("(max-width: 1023px)", () => {
+        gsap.fromTo(
+          ".form-wrapper",
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".form-wrapper",
+              start: "top 85%",
+              toggleActions: "play none none none",
+              id: "contact-form-mobile",
+            },
+          }
+        );
+      });
+
       return () => {
         mm.revert();
       };

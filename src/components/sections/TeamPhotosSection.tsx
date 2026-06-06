@@ -30,7 +30,7 @@ function TeamMemberCard({ member }: { member: (typeof teamMembers)[number] }) {
 
   return (
     <div 
-      className="w-full aspect-[2/3] [perspective:1000px] cursor-pointer"
+      className="mobile-team-card w-full aspect-[2/3] [perspective:1000px] cursor-pointer"
       onClick={() => setIsFlipped(!isFlipped)}
     >
       <div className={`relative w-full h-full transition-transform duration-700 transform-style-3d [transform-style:preserve-3d] ${isFlipped ? '[transform:rotateY(180deg)]' : ''}`}>
@@ -123,6 +123,27 @@ export function TeamPhotosSection() {
             scrollTrigger: {
               trigger: containerRef.current,
               start: "top 75%",
+            },
+          }
+        );
+      });
+
+      // Mobile & Tablet scroll animations (< 1024px)
+      mm.add("(max-width: 1023px)", () => {
+        gsap.fromTo(
+          ".mobile-team-card",
+          { opacity: 0, y: 35 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".mobile-team-card",
+              start: "top 90%",
+              toggleActions: "play none none none",
+              id: "team-mobile-grid",
             },
           }
         );
