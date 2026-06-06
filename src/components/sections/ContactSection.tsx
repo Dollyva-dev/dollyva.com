@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatedButton } from "@/components/ui/AnimatedButton";
+import { sendContactEmail } from "@/app/actions/sendEmail";
 
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
@@ -17,6 +18,8 @@ export function ContactSection() {
     goal: "",
     email: "",
   });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useGSAP(
     () => {
@@ -122,10 +125,30 @@ export function ContactSection() {
     { scope: container }
   );
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Form Submitted:", formData);
-    alert(`Thanks ${formData.name}! We will get back to you.`);
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const res = await sendContactEmail(formData);
+      if (res.success) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+        setErrorMessage(res.error || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+      setErrorMessage("An unexpected error occurred. Please try again.");
+    }
+  };
+
+  const handleReset = () => {
+    setFormData({ name: "", goal: "", email: "" });
+    setStatus("idle");
+    setErrorMessage("");
   };
 
   return (
@@ -145,108 +168,145 @@ export function ContactSection() {
       </div>
 
       <div className="form-wrapper mx-auto w-full max-w-7xl px-6 flex flex-col mt-0 lg:mt-12">
-        
-        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
-          
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-950 text-center">
+        {status === "success" ? (
+          <div className="mx-auto w-full max-w-2xl flex flex-col items-center justify-center text-center py-16 bg-white border border-zinc-200 rounded-3xl shadow-[0_12px_40px_-20px_rgba(0,0,0,0.1)]">
+            <div className="h-16 w-16 bg-zinc-950 text-white rounded-full flex items-center justify-center mb-6 animate-pulse">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-8 h-8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h3 className="text-3xl sm:text-4xl font-semibold text-zinc-900 tracking-tight">
+              Thank you, {formData.name || "there"}!
+            </h3>
+            <p className="mt-4 text-lg text-zinc-600 font-medium max-w-md">
+              Your message has been sent. We'll review your details and get in touch with you at <span className="font-semibold text-zinc-950">{formData.email}</span> shortly.
+            </p>
+            <div className="mt-8">
+              <AnimatedButton
+                onClick={handleReset}
+                text="Send Another Message"
+                className="h-12 bg-zinc-950 px-8 text-xs uppercase tracking-wider"
+              />
+            </div>
+          </div>
+        ) : (
+          <>
+            {status === "error" && (
+              <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2 max-w-2xl mx-auto w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 shrink-0">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+                <span>{errorMessage}</span>
+              </div>
+            )}
             
-            <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">Hey Dollyva, my name is</span>
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
-            </span>
-
-            {/* Input 1: Name */}
-            <span className="relative inline-grid items-center min-w-[180px] lg:min-w-[220px] max-w-full overflow-hidden py-1">
-              <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
-                {formData.name || "[ your name ]"}
-              </span>
+            <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
               
-              {!formData.name && (
-                <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
-                  [ your name ]
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-950 text-center">
+                
+                <span className="relative inline-flex items-center overflow-hidden py-1">
+                  <span className="relative z-10">Hey Dollyva, my name is</span>
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
                 </span>
-              )}
-              
-              <input
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20"
-              />
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
-            </span>
 
-            <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">I'm planning to build</span>
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
-            </span>
-
-            {/* Input 2: Goal */}
-            <span className="relative inline-grid items-center min-w-[260px] lg:min-w-[360px] max-w-full overflow-hidden py-1">
-              <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
-                {formData.goal || "[ challenges expectations ]"}
-              </span>
-              
-              {!formData.goal && (
-                <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
-                  [ challenges expectations ]
+                {/* Input 1: Name */}
+                <span className="relative inline-grid items-center min-w-[180px] lg:min-w-[220px] max-w-full overflow-hidden py-1">
+                  <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
+                    {formData.name || "[ your name ]"}
+                  </span>
+                  
+                  {!formData.name && (
+                    <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
+                      [ your name ]
+                    </span>
+                  )}
+                  
+                  <input
+                    type="text"
+                    required
+                    disabled={status === "loading"}
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20 disabled:opacity-50"
+                  />
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
                 </span>
-              )}
 
-              <input
-                type="text"
-                required
-                value={formData.goal}
-                onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
-                className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20"
-              />
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
-            </span>
-
-            <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">and I need a team to make it real. Reach me at</span>
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
-            </span>
-
-            {/* Input 3: Email */}
-            <span className="relative inline-grid items-center min-w-[240px] lg:min-w-[320px] max-w-full overflow-hidden py-1">
-              <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
-                {formData.email || "[ your email address ]"}
-              </span>
-              
-              {!formData.email && (
-                <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
-                  [ your email address ]
+                <span className="relative inline-flex items-center overflow-hidden py-1">
+                  <span className="relative z-10">I'm planning to build</span>
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
                 </span>
-              )}
 
-              <input
-                type="email"
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20"
-              />
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
-            </span>
+                {/* Input 2: Goal */}
+                <span className="relative inline-grid items-center min-w-[260px] lg:min-w-[360px] max-w-full overflow-hidden py-1">
+                  <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
+                    {formData.goal || "[ challenges expectations ]"}
+                  </span>
+                  
+                  {!formData.goal && (
+                    <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
+                      [ challenges expectations ]
+                    </span>
+                  )}
 
-            <span className="relative inline-flex items-center overflow-hidden py-1">
-              <span className="relative z-10">and let's discuss how we can bring this vision to reality.</span>
-              <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
-            </span>
+                  <input
+                    type="text"
+                    required
+                    disabled={status === "loading"}
+                    value={formData.goal}
+                    onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
+                    className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20 disabled:opacity-50"
+                  />
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
+                </span>
 
-          </div>
+                <span className="relative inline-flex items-center overflow-hidden py-1">
+                  <span className="relative z-10">and I need a team to make it real. Reach me at</span>
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
+                </span>
 
-          <div className="mt-4 flex justify-center w-full">
-            <AnimatedButton
-              type="submit"
-              text="Send Message"
-              className="h-14 bg-zinc-950 px-10 text-sm uppercase tracking-wider"
-            />
-          </div>
+                {/* Input 3: Email */}
+                <span className="relative inline-grid items-center min-w-[240px] lg:min-w-[320px] max-w-full overflow-hidden py-1">
+                  <span className="invisible col-start-1 row-start-1 whitespace-pre px-2 pb-0.5 font-serif italic text-center">
+                    {formData.email || "[ your email address ]"}
+                  </span>
+                  
+                  {!formData.email && (
+                    <span className="col-start-1 row-start-1 pointer-events-none pb-0.5 font-serif italic text-zinc-400 text-center z-10">
+                      [ your email address ]
+                    </span>
+                  )}
 
-        </form>
+                  <input
+                    type="email"
+                    required
+                    disabled={status === "loading"}
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="col-start-1 row-start-1 w-full bg-transparent border-b-2 border-zinc-200 focus:border-zinc-950 outline-none pb-0.5 font-serif italic text-zinc-900 caret-zinc-950 transition-colors text-center relative z-20 disabled:opacity-50"
+                  />
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-200 pointer-events-none z-30" />
+                </span>
+
+                <span className="relative inline-flex items-center overflow-hidden py-1">
+                  <span className="relative z-10">and let's discuss how we can bring this vision to reality.</span>
+                  <span className="reveal-mask hidden lg:block absolute inset-0 bg-zinc-950 pointer-events-none z-30" />
+                </span>
+
+              </div>
+
+              <div className="mt-4 flex justify-center w-full">
+                <AnimatedButton
+                  type="submit"
+                  disabled={status === "loading"}
+                  text={status === "loading" ? "Sending..." : "Send Message"}
+                  className="h-14 bg-zinc-950 px-10 text-sm uppercase tracking-wider"
+                />
+              </div>
+
+            </form>
+          </>
+        )}
       </div>
     </section>
   );
