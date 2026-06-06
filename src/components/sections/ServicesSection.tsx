@@ -273,8 +273,15 @@ export function ServicesSection() {
               className="service-film-item w-[85vw] md:w-[50vw] max-w-2xl shrink-0 pr-8 md:pr-12 flex flex-col justify-center h-full group"
             >
               {/* Massive Background Number */}
-              <div className="text-[8rem] md:text-[12rem] font-black tracking-tighter text-zinc-200 leading-none mb-6 select-none transition-colors duration-500 group-hover:text-zinc-300">
-                0{index + 1}
+              <div className="text-[8rem] md:text-[12rem] font-black tracking-tighter leading-none mb-6 select-none flex">
+                <span style={{ 
+                  WebkitTextStroke: "3px rgba(161, 161, 170, 0.3)",
+                  color: "transparent"
+                }}>0</span>
+                <span style={{ 
+                  WebkitTextStroke: "3px rgba(113, 113, 122, 0.8)",
+                  color: "transparent"
+                }}>{index + 1}</span>
               </div>
               
               <h3 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-zinc-950 mb-6 text-balance group-hover:translate-x-2 transition-transform duration-500">
@@ -315,8 +322,15 @@ export function ServicesSection() {
               className="mobile-service-card bg-white border border-zinc-200/60 rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between shadow-sm w-full"
             >
               <div>
-                <div className="text-4xl font-black tracking-tighter text-zinc-200 font-mono mb-4 select-none">
-                  0{index + 1}
+                <div className="text-4xl font-black tracking-tighter mb-4 select-none flex">
+                  <span style={{ 
+                    WebkitTextStroke: "2px rgba(161, 161, 170, 0.3)",
+                    color: "transparent"
+                  }}>0</span>
+                  <span style={{ 
+                    WebkitTextStroke: "2px rgba(113, 113, 122, 0.8)",
+                    color: "transparent"
+                  }}>{index + 1}</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mb-3">
                   {service.title}
@@ -364,9 +378,16 @@ export function ServicesSection() {
                 className="process-step group flex flex-col md:flex-row md:items-center justify-between py-12 md:py-16 border-t border-zinc-200 relative transform-gpu opacity-100 lg:opacity-0"
               >
                 <div className="flex items-center gap-8 md:gap-16 w-full md:w-[55%] justify-center lg:justify-start">
-                  <span className="text-4xl md:text-5xl font-mono font-bold text-zinc-300 group-hover:text-zinc-900 transition-colors duration-500 select-none">
-                    {step.num}
-                  </span>
+                    <div className="text-4xl md:text-5xl font-black pointer-events-none select-none flex">
+                      <span style={{ 
+                        WebkitTextStroke: "2px rgba(161, 161, 170, 0.3)",
+                        color: "transparent"
+                      }}>{step.num[0]}</span>
+                      <span style={{ 
+                        WebkitTextStroke: "2px rgba(113, 113, 122, 0.8)",
+                        color: "transparent"
+                      }}>{step.num[1]}</span>
+                    </div>
                   <h4 className="text-3xl md:text-4xl font-semibold text-zinc-950 tracking-tight group-hover:translate-x-3 transition-transform duration-500 text-center lg:text-left">
                     {step.phase}
                   </h4>

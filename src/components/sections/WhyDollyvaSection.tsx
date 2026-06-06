@@ -196,9 +196,18 @@ export function WhyDollyvaSection() {
               className="reason-item relative lg:absolute flex flex-col items-center text-center will-change-transform w-full mb-6 lg:mb-0"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <span className="mb-2 lg:mb-8 font-serif italic text-xl lg:text-4xl text-zinc-400">
-                0{index + 1}
-              </span>
+              <div 
+                className="mb-2 lg:mb-8 text-4xl lg:text-6xl font-black pointer-events-none select-none flex"
+              >
+                <span style={{ 
+                  WebkitTextStroke: "2px rgba(161, 161, 170, 0.3)",
+                  color: "transparent"
+                }}>0</span>
+                <span style={{ 
+                  WebkitTextStroke: "2px rgba(113, 113, 122, 0.8)",
+                  color: "transparent"
+                }}>{index + 1}</span>
+              </div>
               <h3 className="text-3xl md:text-6xl lg:text-[8rem] font-black uppercase tracking-tighter text-zinc-950 leading-[0.85] text-balance">
                 {title}
               </h3>
