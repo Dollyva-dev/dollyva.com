@@ -65,14 +65,18 @@ export function LoadingScreen() {
       gsap.set(headerLogo, { opacity: 0 });
     }
 
+    const isMobileTablet = window.innerWidth < 1024;
+    const initialLogoSize = isMobileTablet ? "70px" : "120px";
+    const targetScale = isMobileTablet ? 2.0 : 2.5;
+
     // Set initial position using GSAP to avoid conflict with CSS
     gsap.set(logoRef.current, { 
       xPercent: -50, 
       yPercent: -50, 
       top: "50%", 
       left: "50%",
-      width: "120px",
-      height: "120px",
+      width: initialLogoSize,
+      height: initialLogoSize,
       scale: 1,
       opacity: 1
     });
@@ -107,7 +111,7 @@ export function LoadingScreen() {
 
     // 1. Make it bigger and bigger
     tl.to(logoRef.current, {
-      scale: 2.5,
+      scale: targetScale,
       duration: 1.5,
       ease: "power2.inOut",
     });
@@ -219,12 +223,10 @@ export function LoadingScreen() {
         ref={logoRef}
         src="/logo.jpg"
         alt="Logo Loading"
-        className="fixed object-contain z-[101]"
+        className="fixed object-contain z-[101] w-[70px] h-[70px] lg:w-[120px] lg:h-[120px]"
         style={{
           top: "50%",
           left: "50%",
-          width: "120px",
-          height: "120px",
           transform: "translate(-50%, -50%) scale(1)",
         }}
       />
@@ -232,12 +234,11 @@ export function LoadingScreen() {
       {/* Text Loading Bar */}
       <div
         ref={textWrapperRef}
-        className="fixed left-1/2 -translate-x-1/2 z-[101]"
-        style={{ top: "calc(50% + 180px)" }}
+        className="fixed left-1/2 -translate-x-1/2 z-[101] top-[calc(50%+110px)] lg:top-[calc(50%+180px)]"
       >
         <div
           ref={textFillRef}
-          className="text-4xl sm:text-5xl font-black tracking-[0.4em] text-zinc-900 whitespace-nowrap"
+          className="text-xl sm:text-2xl lg:text-5xl font-black tracking-[0.4em] text-zinc-900 whitespace-nowrap"
           style={{ clipPath: "inset(0% 100% 0% 0%)" }}
         >
           {getLoadingText(pathname)}

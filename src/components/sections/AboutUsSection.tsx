@@ -120,6 +120,29 @@ export function AboutUsSection() {
         });
       });
 
+      // Mobile & Tablet scroll animations (< 1024px)
+      mm.add("(max-width: 1023px)", () => {
+        const storyItems = gsap.utils.toArray<HTMLElement>(".story-item");
+        storyItems.forEach((item, index) => {
+          gsap.fromTo(
+            item,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: item,
+                start: "top 85%",
+                toggleActions: "play none none none",
+                id: `about-story-item-mobile-${index}`,
+              },
+            }
+          );
+        });
+      });
+
       const handleAppLoaded = () => {
         tlHero.play();
       };

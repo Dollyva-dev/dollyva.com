@@ -136,6 +136,32 @@ export function WhatWeDoSection() {
       });
     });
 
+    // Mobile & Tablet scroll animations (< 1024px)
+    mm.add("(max-width: 1023px)", () => {
+      const panels = gsap.utils.toArray<HTMLElement>(".service-panel");
+      panels.forEach((panel, index) => {
+        const content = panel.querySelector(".service-content");
+        if (content) {
+          gsap.fromTo(
+            content,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: panel,
+                start: "top 85%",
+                toggleActions: "play none none none",
+                id: `what-we-do-mobile-${index}`,
+              },
+            }
+          );
+        }
+      });
+    });
+
     return () => {
       mm.revert();
     };

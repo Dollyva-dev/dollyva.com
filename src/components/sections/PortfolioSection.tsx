@@ -172,6 +172,29 @@ export function PortfolioSection() {
         };
       });
 
+      // Mobile & Tablet scroll animations (< 1024px)
+      mm.add("(max-width: 1023px)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".mobile-project-card");
+        cards.forEach((card, index) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 85%",
+                toggleActions: "play none none none",
+                id: `portfolio-mobile-${index}`,
+              },
+            }
+          );
+        });
+      });
+
       return () => {
         mm.revert();
       };
@@ -354,7 +377,7 @@ export function PortfolioSection() {
             {projects.map((project, index) => (
               <div
                 key={`mobile-project-${index}`}
-                className="flex flex-col bg-white border border-zinc-200/60 rounded-[2.5rem] overflow-hidden shadow-sm"
+                className="mobile-project-card flex flex-col bg-white border border-zinc-200/60 rounded-[2.5rem] overflow-hidden shadow-sm"
               >
                 {/* Visual Section */}
                 <div className={`w-full h-64 sm:h-80 relative flex items-center justify-center p-6 ${project.bgClass}`}>

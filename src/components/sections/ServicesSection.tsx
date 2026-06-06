@@ -158,6 +158,50 @@ export function ServicesSection() {
         }
       });
 
+      // Mobile & Tablet scroll animations (< 1024px)
+      mm.add("(max-width: 1023px)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".mobile-service-card");
+        cards.forEach((card, index) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 85%",
+                toggleActions: "play none none none",
+                id: `services-mobile-${index}`,
+              },
+            }
+          );
+        });
+
+        // Also animate the process steps on mobile/tablet
+        const steps = gsap.utils.toArray<HTMLElement>(".process-step");
+        steps.forEach((step, index) => {
+          gsap.fromTo(
+            step,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: step,
+                start: "top 85%",
+                toggleActions: "play none none none",
+                id: `services-process-mobile-${index}`,
+              },
+            }
+          );
+        });
+      });
+
       const handleAppLoaded = () => {
         tl.play();
       };
@@ -268,7 +312,7 @@ export function ServicesSection() {
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="bg-white border border-zinc-200/60 rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between shadow-sm w-full"
+              className="mobile-service-card bg-white border border-zinc-200/60 rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between shadow-sm w-full"
             >
               <div>
                 <div className="text-4xl font-black tracking-tighter text-zinc-200 font-mono mb-4 select-none">
