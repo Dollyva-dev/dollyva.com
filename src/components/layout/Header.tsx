@@ -120,6 +120,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between w-full">
             <Link
               href="/"
+              aria-label="Dollyva Home"
               onClick={(e) => {
                 if (isScrolled) {
                   e.preventDefault();
@@ -160,6 +161,7 @@ export function Header() {
             {/* Logo / Trigger Container */}
             <Link
               href="/"
+              aria-label="Dollyva Home"
               onClick={(e) => {
                 if (window.location.pathname === "/") {
                   e.preventDefault();
@@ -228,6 +230,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between w-full relative z-10">
             <Link
               href="/"
+              aria-label="Dollyva Home"
               onClick={() => {
                 setIsMenuOpen(false);
                 if (window.location.pathname === "/") {

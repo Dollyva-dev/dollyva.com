@@ -224,6 +224,7 @@ export function ContactSection() {
                   <input
                     type="text"
                     required
+                    aria-label="Your Name"
                     disabled={status === "loading"}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -252,6 +253,7 @@ export function ContactSection() {
                   <input
                     type="text"
                     required
+                    aria-label="Project Goal"
                     disabled={status === "loading"}
                     value={formData.goal}
                     onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
@@ -280,6 +282,7 @@ export function ContactSection() {
                   <input
                     type="email"
                     required
+                    aria-label="Your Email Address"
                     disabled={status === "loading"}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}

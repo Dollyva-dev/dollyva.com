@@ -68,10 +68,10 @@ export function Footer() {
           </p>
           <nav className="flex flex-col gap-2 items-center lg:items-start lg:gap-2.5 2xl:gap-3.5">
             {[
-              { label: "Meet the team", href: "/team" },
+              { label: "Meet the team", href: "/about" },
               { label: "Services", href: "/services" },
               { label: "Portfolio", href: "/coming-soon" },
-              { label: "Let's talk", href: "/contact" },
+              { label: "Let's talk", href: "/#contact" },
             ].map((link, i) => (
               <FooterAnimatedLink key={i} link={link} index={i} />
             ))}
@@ -104,6 +104,7 @@ export function Footer() {
             <div className="flex gap-2 justify-center lg:justify-end 2xl:gap-3">
               <a 
                 href="https://www.instagram.com/dollyva.team/" 
+                aria-label="Follow Dollyva on Instagram"
                 className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
               >
                 {/* Background Wipe */}
@@ -126,6 +127,7 @@ export function Footer() {
 
               <a 
                 href="https://www.linkedin.com/company/dollyva" 
+                aria-label="Connect with Dollyva on LinkedIn"
                 className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
               >
                 {/* Background Wipe */}
@@ -148,6 +150,7 @@ export function Footer() {
 
               <a 
                 href="https://www.facebook.com/profile.php?id=61590359254322" 
+                aria-label="Like Dollyva on Facebook"
                 className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
               >
                 {/* Background Wipe */}
@@ -166,6 +169,7 @@ export function Footer() {
 
               <a 
                 href="mailto:info@dollyva.com" 
+                aria-label="Send an email to Dollyva"
                 className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
               >
                 {/* Background Wipe */}
