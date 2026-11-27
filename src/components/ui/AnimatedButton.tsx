@@ -11,6 +11,7 @@ interface AnimatedButtonProps {
   type?: "button" | "submit" | "reset";
   variant?: "dark" | "light"; // dark = dark bg, light = light bg
   disabled?: boolean;
+  external?: boolean;
 }
 
 export function AnimatedButton({ 
@@ -20,7 +21,8 @@ export function AnimatedButton({
   className = "", 
   type = "button",
   variant = "dark",
-  disabled = false
+  disabled = false,
+  external = false
 }: AnimatedButtonProps) {
   const letters = text.split("");
   
@@ -65,10 +67,24 @@ export function AnimatedButton({
   );
 
   const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 ${
-    disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : "hover:border-zinc-950 focus-visible:border-zinc-950"
+    disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : "cursor-pointer hover:border-zinc-950 focus-visible:border-zinc-950"
   } ${className}`;
 
   if (href) {
+    if (external) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClick}
+          className={baseClasses}
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
       <Link href={href} onClick={onClick} className={baseClasses}>
         {content}

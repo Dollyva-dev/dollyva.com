@@ -294,7 +294,7 @@ export function Header() {
                 {[
                   { label: "Meet the Team", href: "/about" },
                   { label: "Services", href: "/services" },
-                  { label: "Portfolio", href: "/coming-soon" },
+                  { label: "Portfolio", href: "/portfolio" },
                 ].map((item) => (
                   <AnimatedHeaderLink key={item.label} label={item.label} href={item.href} />
                 ))}
@@ -364,7 +364,7 @@ export function Header() {
             {[
               { label: "Meet the Team", href: "/about" },
               { label: "Services", href: "/services" },
-              { label: "Portfolio", href: "/coming-soon" },
+              { label: "Portfolio", href: "/portfolio" },
             ].map((item, index) => (
               <Link
                 key={item.label}

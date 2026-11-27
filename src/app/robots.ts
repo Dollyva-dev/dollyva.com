@@ -5,7 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/coming-soon",
     },
     sitemap: "https://dollyva.com/sitemap.xml",
   };

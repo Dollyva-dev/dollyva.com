@@ -71,7 +71,7 @@ export function Footer() {
             {[
               { label: "Meet the team", href: "/about" },
               { label: "Services", href: "/services" },
-              { label: "Portfolio", href: "/coming-soon" },
+              { label: "Portfolio", href: "/portfolio" },
               { label: "Let's talk", href: "/#contact" },
             ].map((link, i) => (
               <FooterAnimatedLink key={i} link={link} index={i} />
