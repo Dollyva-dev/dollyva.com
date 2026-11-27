@@ -255,19 +255,19 @@ export function AboutUsSection() {
         </div>
 
         {/* CTA Section */}
-        <div className="w-full mt-12 lg:mt-48 rounded-[2.5rem] bg-zinc-50 border border-zinc-200/50 p-6 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="w-full mt-12 lg:mt-48 rounded-[2.5rem] bg-zinc-50 border border-zinc-200/50 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
           <div className="max-w-xl text-center lg:text-left">
-            <h3 className="text-3xl font-semibold tracking-tight text-zinc-950">
+            <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 leading-[1.1] text-balance">
               Ready to work with us?
             </h3>
-            <p className="mt-2 text-base text-zinc-500 leading-relaxed text-pretty font-medium">
+            <p className="mt-3 text-base text-zinc-500 leading-relaxed text-pretty font-medium">
               We approach client projects with the exact same dedication, strategy, and teamwork that brought us together in the first place.
             </p>
           </div>
           <AnimatedButton
             href="/#contact"
             text="Let's Build Together"
-            className="bg-zinc-950 px-6 py-3.5 text-base uppercase tracking-wider"
+            className="bg-zinc-950 px-8 py-4 text-sm uppercase tracking-wider shrink-0"
           />
         </div>
 

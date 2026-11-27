@@ -43,7 +43,7 @@ export function Footer() {
 
   return (
     <footer 
-      className="relative w-full min-h-[100svh] flex flex-col justify-between gap-12 lg:gap-16 overflow-hidden bg-white pt-12 lg:pt-16 2xl:pt-20 selection:bg-zinc-900 selection:text-white border-t border-zinc-100"
+      className="relative w-full min-h-[100svh] flex flex-col justify-between gap-8 lg:gap-10 overflow-hidden bg-white pt-10 lg:pt-14 2xl:pt-20 selection:bg-zinc-900 selection:text-white border-t border-zinc-100"
     >
       {/* 1. Top Section: Call to Action */}
       <div className="mx-auto flex w-full max-w-[1600px] 2xl:max-w-[1920px] flex-col items-center justify-between gap-6 px-6 sm:px-10 lg:flex-row lg:items-center lg:px-16 2xl:px-24">
@@ -205,7 +205,14 @@ export function Footer() {
 
       {/* 3. Bottom Section: Grounded Massive Typography */}
       <div className="w-full overflow-hidden [perspective:1000px]">
-        <h1 className="footer-massive-text flex w-full justify-between px-4 pb-2 text-[15vw] font-black uppercase leading-[0.75] tracking-tighter text-zinc-950 sm:px-8">
+        <p
+          aria-hidden="true"
+          className="footer-massive-text flex w-full justify-center gap-[0.1em] px-4 pt-[0.04em] pb-3 text-[16.2vw] font-black uppercase leading-[0.78] text-zinc-950 select-none sm:px-8"
+          style={{
+            WebkitTextStroke: "0.028em #09090b",
+            paintOrder: "stroke fill",
+          }}
+        >
           {"DOLLYVA".split("").map((char, index) => (
             <span
               key={index}
@@ -215,7 +222,7 @@ export function Footer() {
               {char}
             </span>
           ))}
-        </h1>
+        </p>
       </div>
     </footer>
   );

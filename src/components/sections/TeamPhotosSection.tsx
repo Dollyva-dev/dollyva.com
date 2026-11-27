@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,13 +11,13 @@ if (typeof window !== "undefined") {
 }
 
 const teamMembers = [
-  { id: "ui", role: "Wordpress | Cybersecurity", name: "Kavindu", x: -3872, y: 7856, w: 1906, h: 2489, photo: "/members/kavindu.jpg", quote: "I build a secure web platforms, but still can't hold a single angle in ranked", github: "https://github.com/KavinduHarendra", linkedin: "https://www.linkedin.com/in/kavindu-harendra-liyanage/" },
-  { id: "web", role: "SE | Mobile App dev", name: "Manodya", x: 3781, y: 7856, w: 2008, h: 2210, photo: "/members/manodya.jpg", quote: "I can smoothly animate a website's scroll, but my actual life transitions are completely unrendered", github: "https://github.com/Man0dya", linkedin: "https://www.linkedin.com/in/manodyadissanayake/" },
-  { id: "mobile", role: "Mobile App Dev | AI", name: "Shalitha", x: -2340, y: 8074, w: 2056, h: 2794, photo: "/members/shalitha.jpg", quote: "I slap the bass, I slap the keyboard when my code won't compile", github: "https://github.com/Shalitha03", linkedin: "https://www.linkedin.com/in/shalitha-karunarathna-2b72a62b4" },
-  { id: "ai", role: "SE | AI", name: "Charana", x: 2358, y: 8074, w: 1402, h: 2646, photo: "/members/charana.jpg", quote: "I train machine learning models and still can't predict where the enemy sniper is", github: "https://github.com/Charanagit", linkedin: "https://www.linkedin.com/in/charana-munasinghe/" },
-  { id: "qa", role: "QA | BA", name: "Kaveesha", x: -1399, y: 8372, w: 1373, h: 2827, photo: "/members/kaveesha.jpg", quote: "I find flaws for a living and somehow miss the obvious ones in real life", github: "https://github.com/kaveesha33", linkedin: "https://www.linkedin.com/in/kaveesha-bandara/" },
-  { id: "social", role: "Social Media | SE", name: "Vibath", x: 1247, y: 8372, w: 2136, h: 2565, photo: "/members/vibath.jpg", quote: "I spend weeks crafting perfect designs and seconds getting bowled out in cricket", github: "https://github.com/Vibath", linkedin: "https://www.linkedin.com/in/vibath-jayasundara/" },
-  { id: "da", role: "SE | UI/UX", name: "Theekshana", x: -73, y: 8528, w: 1819, h: 2547, photo: "/members/theekshana.jpg", quote: "I create responsive applications, but my crush remains unresponsive", github: "https://github.com/TheekshR", linkedin: "https://www.linkedin.com/in/theekshana-rathnayake/" },
+  { id: "ui", role: "Wordpress | Cybersecurity", name: "Kavindu", x: -3872, y: 7856, w: 1906, h: 2489, photo: "/members/kavindu.webp", quote: "I build a secure web platforms, but still can't hold a single angle in ranked", github: "https://github.com/KavinduHarendra", linkedin: "https://www.linkedin.com/in/kavindu-harendra-liyanage/" },
+  { id: "web", role: "SE | Mobile App dev", name: "Manodya", x: 3781, y: 7856, w: 2008, h: 2210, photo: "/members/manodya.webp", quote: "I can smoothly animate a website's scroll, but my actual life transitions are completely unrendered", github: "https://github.com/Man0dya", linkedin: "https://www.linkedin.com/in/manodyadissanayake/" },
+  { id: "mobile", role: "Mobile App Dev | AI", name: "Shalitha", x: -2340, y: 8074, w: 2056, h: 2794, photo: "/members/shalitha.webp", quote: "I slap the bass, I slap the keyboard when my code won't compile", github: "https://github.com/Shalitha03", linkedin: "https://www.linkedin.com/in/shalitha-karunarathna-2b72a62b4" },
+  { id: "ai", role: "SE | AI", name: "Charana", x: 2358, y: 8074, w: 1402, h: 2646, photo: "/members/charana.webp", quote: "I train machine learning models and still can't predict where the enemy sniper is", github: "https://github.com/Charanagit", linkedin: "https://www.linkedin.com/in/charana-munasinghe/" },
+  { id: "qa", role: "QA | BA", name: "Kaveesha", x: -1399, y: 8372, w: 1373, h: 2827, photo: "/members/kaveesha.webp", quote: "I find flaws for a living and somehow miss the obvious ones in real life", github: "https://github.com/kaveesha33", linkedin: "https://www.linkedin.com/in/kaveesha-bandara/" },
+  { id: "social", role: "Social Media | SE", name: "Vibath", x: 1247, y: 8372, w: 2136, h: 2565, photo: "/members/vibath.webp", quote: "I spend weeks crafting perfect designs and seconds getting bowled out in cricket", github: "https://github.com/Vibath", linkedin: "https://www.linkedin.com/in/vibath-jayasundara/" },
+  { id: "da", role: "SE | UI/UX", name: "Theekshana", x: -73, y: 8528, w: 1819, h: 2547, photo: "/members/theekshana.webp", quote: "I create responsive applications, but my crush remains unresponsive", github: "https://github.com/TheekshR", linkedin: "https://www.linkedin.com/in/theekshana-rathnayake/" },
 ];
 
 const MIN_LEFT = -4825;
@@ -37,11 +37,13 @@ function TeamMemberCard({ member }: { member: (typeof teamMembers)[number] }) {
         
         {/* Front Side */}
         <div className="absolute inset-0 [backface-visibility:hidden] bg-zinc-50 border border-zinc-100 rounded-[2rem] p-4 flex flex-col items-center justify-center shadow-sm">
-          <div className="w-full flex-1 flex items-center justify-center min-h-0 mb-3">
-            <img
-              src={`/team/${member.id}.svg`}
-              alt={member.role}
-              className="max-w-full max-h-full object-contain drop-shadow-md transform transition-transform duration-300 hover:scale-105"
+          <div className="relative w-full flex-1 flex items-center justify-center min-h-0 mb-3">
+            <Image
+              src={`/team/${member.id}.webp`}
+              alt={`${member.name} — ${member.role}`}
+              fill
+              sizes="(max-width: 767px) 42vw, 28vw"
+              className="object-contain drop-shadow-md transform transition-transform duration-300 hover:scale-105"
             />
           </div>
           <div className="text-center">
@@ -53,10 +55,13 @@ function TeamMemberCard({ member }: { member: (typeof teamMembers)[number] }) {
         {/* Back Side */}
         <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white border border-zinc-100 rounded-[2rem] p-5 flex flex-col justify-between shadow-md">
           <div className="flex items-center gap-3 border-b border-zinc-100 pb-3">
-            <img 
-              src={member.photo} 
-              alt={member.name} 
-              className="w-12 h-12 rounded-full object-cover shrink-0 shadow-inner" 
+            <Image
+              src={member.photo}
+              alt={member.name}
+              width={48}
+              height={48}
+              sizes="48px"
+              className="w-12 h-12 rounded-full object-cover shrink-0 shadow-inner"
             />
             <div className="flex-1 min-w-0">
               <h4 className="text-base font-bold tracking-tight text-zinc-900 truncate">{member.name}</h4>
@@ -105,7 +110,8 @@ function TeamMemberCard({ member }: { member: (typeof teamMembers)[number] }) {
 }
 
 export function TeamPhotosSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const desktopCanvasRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -123,7 +129,7 @@ export function TeamPhotosSection() {
             stagger: 0.1,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: containerRef.current,
+              trigger: desktopCanvasRef.current,
               start: "top 75%",
             },
           }
@@ -132,32 +138,35 @@ export function TeamPhotosSection() {
 
       // Mobile & Tablet scroll animations (< 1024px)
       mm.add("(max-width: 1023px)", () => {
-        gsap.fromTo(
-          ".mobile-team-card",
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".mobile-team-card",
-              start: "top 90%",
-              toggleActions: "play none none none",
-              id: "team-mobile-grid",
-            },
-          }
-        );
+        const cards = gsap.utils.toArray<HTMLElement>(".mobile-team-card");
+        cards.forEach((card, index) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 35 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              delay: (index % 2) * 0.08,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 90%",
+                toggleActions: "play none none none",
+                id: `team-mobile-card-${index}`,
+              },
+            }
+          );
+        });
       });
 
       return () => mm.revert();
     },
-    { scope: containerRef }
+    { scope: sectionRef }
   );
 
   return (
-    <section className="w-full relative py-12 lg:py-24 overflow-hidden bg-transparent">
+    <section ref={sectionRef} className="w-full relative py-12 lg:py-24 overflow-hidden bg-transparent">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 mb-8 lg:mb-16 text-center">
         <h2 className="text-sm font-semibold uppercase tracking-widest text-zinc-400 mb-4">
           The Faces Behind Dollyva
@@ -170,7 +179,7 @@ export function TeamPhotosSection() {
       {/* Desktop Canvas Layout (>= 1024px) */}
       <div className="hidden lg:block w-full max-w-[1400px] mx-auto px-6">
         <div 
-          ref={containerRef}
+          ref={desktopCanvasRef}
           className="relative w-full"
           style={{ aspectRatio: `${TOTAL_WIDTH} / ${TOTAL_HEIGHT}` }}
         >
@@ -190,11 +199,12 @@ export function TeamPhotosSection() {
                 }}
               >
                 <div className="relative w-full h-full transition-transform duration-500 ease-out group-hover:-translate-y-4">
-                  <img
-                    src={`/team/${member.id}.svg`}
-                    alt={member.role}
+                  <Image
+                    src={`/team/${member.id}.webp`}
+                    alt={`${member.name} — ${member.role}`}
                     width={member.w}
                     height={member.h}
+                    sizes="(max-width: 1400px) 22vw, 310px"
                     className="w-full h-auto drop-shadow-2xl relative z-10"
                   />
                   
@@ -203,10 +213,13 @@ export function TeamPhotosSection() {
                     <div className="w-[340px] bg-white text-zinc-950 p-6 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] border border-zinc-100 whitespace-normal transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300">
                       
                       <div className="flex items-center gap-5 mb-5">
-                        <img 
-                          src={member.photo} 
-                          alt={member.name} 
-                          className="w-[4.5rem] h-[4.5rem] rounded-full object-cover shrink-0 shadow-inner" 
+                        <Image
+                          src={member.photo}
+                          alt={member.name}
+                          width={72}
+                          height={72}
+                          sizes="72px"
+                          className="w-[4.5rem] h-[4.5rem] rounded-full object-cover shrink-0 shadow-inner"
                         />
                         <div className="flex-1 self-end border-b border-zinc-400 pb-2">
                           <div className="flex items-center justify-between">

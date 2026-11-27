@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import { useLenis } from "lenis/react";
 
 let isFirstLoad = true;
 
@@ -12,8 +13,15 @@ export function LoadingScreen() {
   const textWrapperRef = useRef<HTMLDivElement>(null);
   const textFillRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
   const [isDone, setIsDone] = useState(false);
   const [customText, setCustomText] = useState<string | null>(null);
+  const [runId, setRunId] = useState(0);
+
+  useEffect(() => {
+    lenisRef.current = lenis;
+  }, [lenis]);
 
   // Capture whether this is the initial site load
   const isInitialAnimation = useRef(isFirstLoad);
@@ -48,7 +56,9 @@ export function LoadingScreen() {
       if (customEvent.detail) {
         setCustomText(customEvent.detail);
       }
+      isInitialAnimation.current = false;
       setIsDone(false);
+      setRunId((id) => id + 1);
     };
 
     window.addEventListener('trigger-loading', handleTrigger);
@@ -69,6 +79,10 @@ export function LoadingScreen() {
     const initialLogoSize = isMobileTablet ? "70px" : "120px";
     const targetScale = isMobileTablet ? 2.0 : 2.5;
 
+    // Reset overlay & text wrapper cleanly in case of re-trigger
+    gsap.set(container.current, { clearProps: "backgroundColor" });
+    gsap.set(textWrapperRef.current, { opacity: 1 });
+
     // Set initial position using GSAP to avoid conflict with CSS
     gsap.set(logoRef.current, { 
       xPercent: -50, 
@@ -81,40 +95,74 @@ export function LoadingScreen() {
       opacity: 1
     });
 
-    let fallbackTimeout: ReturnType<typeof setTimeout>;
+    const scrollToHashTarget = (keepLocked = false) => {
+      if (!window.location.hash) return;
+      const el = document.querySelector(window.location.hash);
+      if (!el) return;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "";
+      const pinSpacer = el.parentElement?.classList.contains("pin-spacer")
+        ? el.parentElement
+        : null;
+      const targetTop = pinSpacer
+        ? pinSpacer.getBoundingClientRect().top +
+          window.scrollY +
+          Math.max(0, pinSpacer.offsetHeight - window.innerHeight)
+        : el.getBoundingClientRect().top + window.scrollY;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetTop, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top: targetTop, behavior: "auto" });
+      }
+      if (keepLocked) {
+        document.body.style.overflow = prevOverflow;
+      }
+    };
+
+    // Fallback: Force complete loading after 6 seconds to ensure the site is never stuck
+    const fallbackTimeout = setTimeout(() => {
+      console.warn("Loading screen stuck, executing fallback timeout");
+      document.body.style.overflow = "";
+
+      scrollToHashTarget(false);
+
+      const headerLogo = document.getElementById("header-logo");
+      if (headerLogo) {
+        gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
+      }
+
+      window.dispatchEvent(new CustomEvent("app-loaded"));
+      window.dispatchEvent(new CustomEvent("logo-arrived"));
+      setIsDone(true);
+    }, 6000);
 
     const tl = gsap.timeline({
       onComplete: () => {
         clearTimeout(fallbackTimeout);
         setIsDone(true);
         document.body.style.overflow = "";
-        
-        // Ensure we scroll to the hash if it exists
-        if (window.location.hash) {
-          const el = document.querySelector(window.location.hash);
-          if (el) {
-            // Use setTimeout to allow DOM to update overflow before scrolling
-            setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 10);
-          }
-        }
 
         // Show the actual header logo
         const headerLogo = document.getElementById("header-logo");
         if (headerLogo) {
           gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
         }
-        
+
         // Dispatch event to tell Header to expand now that logo has arrived
         window.dispatchEvent(new CustomEvent("logo-arrived"));
       },
     });
+
+    // Jump to any hash target (e.g. #contact) while the loading screen is still fully opaque
+    // so ScrollTrigger scrub animations finish revealing cleanly before the curtain fades out
+    tl.add(() => scrollToHashTarget(true), 0.35);
 
     // 1. Make it bigger and bigger
     tl.to(logoRef.current, {
       scale: targetScale,
       duration: 1.5,
       ease: "power2.inOut",
-    });
+    }, 0);
 
     if (isInitialAnimation.current) {
       // 2. Fill the letters (acts as loading bar, keeping user waiting)
@@ -178,30 +226,12 @@ export function LoadingScreen() {
     // Hold the timeline for the duration of the movement animation
     tl.to({}, { duration: 1.1 });
 
-    // Fallback: Force complete loading after 6 seconds to ensure the site is never stuck
-    fallbackTimeout = setTimeout(() => {
-      console.warn("Loading screen stuck, executing fallback timeout");
-      document.body.style.overflow = "";
-      
-      if (window.location.hash) {
-        const el = document.querySelector(window.location.hash);
-        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 10);
-      }
-
-      const headerLogo = document.getElementById("header-logo");
-      if (headerLogo) {
-        gsap.to(headerLogo, { opacity: 1, duration: 0.3 });
-      }
-      
-      window.dispatchEvent(new CustomEvent("app-loaded"));
-      window.dispatchEvent(new CustomEvent("logo-arrived"));
-      setIsDone(true);
-    }, 6000);
-
     return () => {
       clearTimeout(fallbackTimeout);
+      tl.kill();
+      document.body.style.overflow = "";
     };
-  }, []);
+  }, [runId]);
 
   const getLoadingText = (path: string) => {
     if (customText) return customText;

@@ -45,7 +45,7 @@ export function Scene3DWrapper() {
       <div 
         className="fixed inset-0 z-10 pointer-events-none w-full h-full bg-center bg-no-repeat"
         style={{ 
-          backgroundImage: "url('/mobile.png')",
+          backgroundImage: "url('/mobile.webp')",
           backgroundSize: "140% auto"
         }}
       />

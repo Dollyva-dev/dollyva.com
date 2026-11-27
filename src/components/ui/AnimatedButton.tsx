@@ -6,7 +6,7 @@ import React from "react";
 interface AnimatedButtonProps {
   text: string;
   href?: string;
-  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
   className?: string;
   type?: "button" | "submit" | "reset";
   variant?: "dark" | "light"; // dark = dark bg, light = light bg
@@ -60,19 +60,19 @@ export function AnimatedButton({
   );
 
   const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent ${
-    disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : "group-hover:border-zinc-950"
+    disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : "hover:border-zinc-950 focus-visible:border-zinc-950"
   } ${className}`;
 
   if (href) {
     return (
-      <Link href={href} onClick={onClick as any} className={baseClasses}>
+      <Link href={href} onClick={onClick} className={baseClasses}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={onClick as any} disabled={disabled} className={baseClasses}>
+    <button type={type} onClick={onClick} disabled={disabled} className={baseClasses}>
       {content}
     </button>
   );

@@ -228,13 +228,13 @@ export function ServicesSection() {
             ========================================== */}
         <div className="w-full max-w-5xl mb-12 lg:mb-32">
           <h1 className="text-5xl sm:text-7xl md:text-[6.5rem] font-semibold tracking-tighter text-zinc-950 leading-[0.9]">
-            <div className="overflow-hidden pb-2">
+            <div className="overflow-hidden pb-4 md:pb-6 -mb-2 md:-mb-4">
               <span className="services-hero-title block transform-gpu">We turn complex</span>
             </div>
-            <div className="overflow-hidden pb-2">
+            <div className="overflow-hidden pb-4 md:pb-6 -mb-2 md:-mb-4">
               <span className="services-hero-title block transform-gpu">ideas into</span>
             </div>
-            <div className="overflow-hidden pb-2">
+            <div className="overflow-hidden pb-4 md:pb-6">
               <span className="services-hero-title block transform-gpu">effortless systems.</span>
             </div>
           </h1>
@@ -406,16 +406,16 @@ export function ServicesSection() {
         {/* ==========================================
             4. SERVICES CTA
             ========================================== */}
-        <div className="services-cta-section w-full mt-16 md:mt-24 rounded-[2.5rem] bg-white border border-zinc-950 p-8 sm:p-16 flex flex-col lg:flex-row items-center justify-between gap-12">
-          <div className="max-w-3xl text-center lg:text-left">
-            <h3 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-zinc-950 leading-[0.9] text-balance">
+        <div className="services-cta-section w-full mt-16 md:mt-24 rounded-[2.5rem] bg-zinc-50 border border-zinc-200/50 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+          <div className="max-w-xl text-center lg:text-left">
+            <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 leading-[1.1] text-balance">
               <div className="overflow-hidden pb-2">
-                <span className="cta-hero-text block leading-[0.85]">
+                <span className="cta-hero-text block">
                   Have an idea? Let&apos;s map out the blueprint.
                 </span>
               </div>
             </h3>
-            <p className="mt-8 text-zinc-500 text-sm sm:text-base leading-relaxed font-medium max-w-xl mx-auto lg:mx-0">
+            <p className="mt-3 text-base text-zinc-500 leading-relaxed text-pretty font-medium">
               We offer free advisory consultation sessions to review project feasibility, timeline, 
               and technical recommendations.
             </p>
@@ -424,7 +424,7 @@ export function ServicesSection() {
             href="/#contact"
             text="Get In Touch"
             variant="dark"
-            className="bg-zinc-950 text-white px-8 py-4 text-base uppercase tracking-widest shrink-0 self-center lg:self-auto"
+            className="bg-zinc-950 px-8 py-4 text-sm uppercase tracking-wider shrink-0"
           />
         </div>
 
