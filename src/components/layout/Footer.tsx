@@ -178,6 +178,29 @@ export function Footer() {
               </a>
 
               <a 
+                href="https://wa.me/94740405857" 
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with Dollyva on WhatsApp (+94 74 040 5857)"
+                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
+              >
+                {/* Background Wipe */}
+                <div aria-hidden="true" className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
+                
+                {/* Icon Container */}
+                <div aria-hidden="true" className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
+                  <svg className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                    <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+                  </svg>
+                  <svg className="absolute left-0 top-0 h-full w-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                    <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+                  </svg>
+                </div>
+              </a>
+
+              <a 
                 href="mailto:info@dollyva.com" 
                 aria-label="Send an email to Dollyva"
                 className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"

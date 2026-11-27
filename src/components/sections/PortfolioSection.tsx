@@ -581,25 +581,16 @@ export function PortfolioSection() {
                           ))}
                         </ul>
 
-                        <div className="mt-5 flex flex-wrap items-center gap-4">
+                        <div className="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-between gap-3 sm:gap-4">
+                          <span className="text-xs font-mono text-zinc-500">
+                            {project.displayUrl}
+                          </span>
                           <AnimatedButton
                             href={project.url}
                             external
                             text="Visit Live Site"
                             className="bg-zinc-950 px-6 py-3 text-xs uppercase tracking-wider"
                           />
-                          <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] lg:min-h-0 items-center gap-1.5 px-2 py-1 text-xs font-mono text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-                          >
-                            <span>{project.displayUrl}</span>
-                            <ArrowUpRight
-                              aria-hidden="true"
-                              className="h-3.5 w-3.5"
-                            />
-                          </a>
                         </div>
                       </div>
                     </div>
