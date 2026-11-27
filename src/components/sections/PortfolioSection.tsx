@@ -28,7 +28,7 @@ const projects = [
     year: "2026",
     bgClass: "bg-zinc-900",
     textClass: "text-white",
-    desc: "A high-performance headless digital storefront built for speed, boasting micro-interactions and seamless checking flows.",
+    desc: "A high-performance headless digital storefront built for speed, boasting micro-interactions and seamless checkout flows.",
   },
   {
     title: "Nova Mobile App",
@@ -72,7 +72,7 @@ export function PortfolioSection() {
       const mm = gsap.matchMedia();
 
       // Only run timelines and scroll animations on desktop (>= 1024px)
-      mm.add("(min-width: 1024px)", () => {
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         // Load animation for intro
         const loadTl = gsap.timeline({ paused: true });
         loadTl.fromTo(
@@ -173,7 +173,7 @@ export function PortfolioSection() {
       });
 
       // Mobile & Tablet scroll animations (< 1024px)
-      mm.add("(max-width: 1023px)", () => {
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray<HTMLElement>(".mobile-project-card");
         cards.forEach((card, index) => {
           gsap.fromTo(
@@ -211,7 +211,7 @@ export function PortfolioSection() {
       {/* =========================================================
           DESKTOP CANVAS LAYOUT (>= 1024px)
           ========================================================= */}
-      <div className="hidden lg:block w-full h-full relative">
+      <div className="hidden lg:block motion-reduce:lg:hidden w-full h-full relative">
         {/* 1. THE INTRO TOP BLOCK (Premium Magazine Editorial Text) */}
         <div
           ref={introBlockRef}
@@ -272,20 +272,20 @@ export function PortfolioSection() {
                   className="project-left-detail absolute inset-0 flex flex-col justify-center pointer-events-none"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                       0{index + 1} &mdash; 0{projects.length}
                     </span>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded border border-zinc-200 text-zinc-500">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded border border-zinc-200 text-zinc-600">
                       {project.year}
                     </span>
                   </div>
                   <h3 className="text-3xl md:text-5xl font-semibold tracking-tight text-zinc-950 mb-4 text-balance">
                     {project.title}
                   </h3>
-                  <span className="text-sm font-medium tracking-wide text-zinc-400 uppercase mb-4 block">
+                  <span className="text-sm font-medium tracking-wide text-zinc-500 uppercase mb-4 block">
                     {project.category}
                   </span>
-                  <p className="text-base text-zinc-500 leading-relaxed text-pretty">
+                  <p className="text-base text-zinc-600 leading-relaxed text-pretty">
                     {project.desc}
                   </p>
                 </div>
@@ -293,7 +293,7 @@ export function PortfolioSection() {
             </div>
 
             {/* Micro Layout Footer element to balance frame */}
-            <div className="hidden md:block text-xs uppercase tracking-widest text-zinc-400">
+            <div className="hidden md:block text-xs uppercase tracking-widest text-zinc-500">
               &copy; Dollyva Studio
             </div>
           </div>
@@ -346,9 +346,9 @@ export function PortfolioSection() {
       </div>
 
       {/* =========================================================
-          MOBILE/TABLET SCROLL LAYOUT (< 1024px)
+          MOBILE/TABLET SCROLL LAYOUT (< 1024px) & REDUCED MOTION FALLBACK
           ========================================================= */}
-      <div className="lg:hidden w-full bg-zinc-50 pt-28 pb-16 px-6 min-h-screen">
+      <div className="lg:hidden motion-reduce:lg:block w-full bg-zinc-50 pt-28 pb-16 px-6 min-h-screen">
         <div className="mx-auto max-w-7xl">
           {/* Hero Intro */}
           <div className="w-full max-w-3xl mb-12">
@@ -400,17 +400,17 @@ export function PortfolioSection() {
                 <div className="p-6 sm:p-8 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="text-xs font-bold text-zinc-400 font-mono">
+                      <span className="text-xs font-bold text-zinc-500 font-mono">
                         0{index + 1} &mdash; 0{projects.length}
                       </span>
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance">
                       {project.title}
                     </h3>
-                    <span className="text-xs font-semibold tracking-wider text-zinc-400 uppercase mt-1.5 block">
+                    <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase mt-1.5 block">
                       {project.category}
                     </span>
-                    <p className="text-sm sm:text-base text-zinc-500 leading-relaxed mt-4 text-pretty">
+                    <p className="text-sm sm:text-base text-zinc-600 leading-relaxed mt-4 text-pretty">
                       {project.desc}
                     </p>
                   </div>

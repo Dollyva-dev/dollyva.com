@@ -15,9 +15,10 @@ function AnimatedHeaderLink({ label, href }: { label: string; href: string }) {
   return (
     <Link
       href={href}
-      className="group relative inline-flex overflow-hidden rounded-full px-3 py-2 text-base font-medium text-zinc-600 transition-colors hover:bg-zinc-100"
+      className="group relative inline-flex overflow-hidden rounded-full px-3 py-2 text-base font-medium text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
     >
-      <span className="relative flex overflow-hidden">
+      <span className="sr-only">{label}</span>
+      <span aria-hidden="true" className="relative flex overflow-hidden">
         {letters.map((letter, i) => (
           <span key={i} className="relative inline-block whitespace-pre">
             <span
@@ -27,7 +28,7 @@ function AnimatedHeaderLink({ label, href }: { label: string; href: string }) {
               {letter}
             </span>
             <span
-              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-900"
+              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-950"
               style={{ transitionDelay: `${i * 0.015}s` }}
             >
               {letter}
@@ -45,12 +46,19 @@ function AnimatedHeaderLink({ label, href }: { label: string; href: string }) {
 export function Header() {
   const [isHovered, setIsHovered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLogoArrived, setIsLogoArrived] = useState(false);
+  const [arrivedPathname, setArrivedPathname] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openMenuPathname, setOpenMenuPathname] = useState<string | null>(null);
   const navTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const router = useRouter();
+
+  // Derive route-scoped states so pathname changes reset them without synchronous setState in useEffect
+  const isLogoArrived = arrivedPathname === pathname;
+  const isMenuOpen = openMenuPathname === pathname;
+  const setIsMenuOpen = (open: boolean) => {
+    setOpenMenuPathname(open ? pathname : null);
+  };
 
   // Clear any pending delayed navigation timeout on unmount
   useEffect(() => {
@@ -66,18 +74,12 @@ export function Header() {
     if (!isMobile || !isMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsMenuOpen(false);
+        setOpenMenuPathname(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMobile, isMenuOpen]);
-
-  // Reset states on page navigation
-  useEffect(() => {
-    setIsLogoArrived(false);
-    setIsMenuOpen(false);
-  }, [pathname]);
 
   // Track screen size
   useEffect(() => {
@@ -97,7 +99,7 @@ export function Header() {
     };
 
     const handleLogoArrived = () => {
-      setIsLogoArrived(true);
+      setArrivedPathname(pathname);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -107,7 +109,7 @@ export function Header() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("logo-arrived", handleLogoArrived);
     };
-  }, []);
+  }, [pathname]);
 
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
@@ -181,7 +183,7 @@ export function Header() {
 
     e.preventDefault();
     setIsHovered(false);
-    setIsLogoArrived(false);
+    setArrivedPathname(null);
     window.history.replaceState(null, "", "/#contact");
     window.dispatchEvent(
       new CustomEvent("trigger-loading", { detail: "GET IN TOUCH" })
@@ -201,6 +203,12 @@ export function Header() {
       <header
         onMouseEnter={() => !isMobile && setIsHovered(true)}
         onMouseLeave={() => !isMobile && setIsHovered(false)}
+        onFocus={() => !isMobile && setIsHovered(true)}
+        onBlur={(e) => {
+          if (!isMobile && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsHovered(false);
+          }
+        }}
         className={headerClasses}
       >
         {isMobile ? (
@@ -208,7 +216,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between w-full">
             <Link
               href="/"
-              aria-label="Dollyva Home"
+              aria-label={isScrolled ? "Open navigation menu" : "Dollyva Home"}
               onClick={(e) => {
                 if (isScrolled) {
                   e.preventDefault();
@@ -220,31 +228,34 @@ export function Header() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }
               }}
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-zinc-950"
             >
               <Image
                 id="header-logo"
                 src="/logo.jpg"
-                alt="Logo"
+                alt="Dollyva"
                 width={24}
                 height={24}
-                priority
+                loading="eager"
                 className="h-7 w-7 object-contain opacity-0"
               />
             </Link>
 
             <button
+              type="button"
               onClick={() => setIsMenuOpen(true)}
               tabIndex={isExpanded && !isScrolled ? 0 : -1}
               aria-hidden={!(isExpanded && !isScrolled)}
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-all duration-300 hover:bg-zinc-100 hover:text-zinc-900 mr-2 ${
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu-drawer"
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-zinc-700 transition-all duration-300 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 mr-2 ${
                 isExpanded && !isScrolled
                   ? "opacity-100 scale-100 delay-200"
                   : "opacity-0 scale-75 pointer-events-none"
               }`}
               aria-label="Open menu"
             >
-              <Menu className="h-6 w-6" />
+              <Menu aria-hidden="true" className="h-6 w-6" />
             </button>
           </div>
         ) : (
@@ -260,21 +271,22 @@ export function Header() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }
               }}
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-zinc-950"
             >
               <Image
                 id="header-logo"
                 src="/logo.jpg"
-                alt="Logo"
+                alt="Dollyva"
                 width={24}
                 height={24}
-                priority
+                loading="eager"
                 className="h-7 w-7 object-contain opacity-0"
               />
             </Link>
 
             {/* Navigation - Fades in when expanded */}
             <nav
+              aria-label="Primary navigation"
               className={`flex flex-1 items-center transition-opacity duration-500 ${isExpanded ? "opacity-100 delay-200" : "opacity-0 pointer-events-none"
                 }`}
             >
@@ -303,7 +315,12 @@ export function Header() {
       {/* MOBILE MENU OVERLAY */}
       {isMobile && (
         <div
+          id="mobile-menu-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
           aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen}
           className={`fixed inset-0 z-[110] flex flex-col bg-white px-6 py-4 will-change-transform ${
             isMenuOpen ? "pointer-events-auto" : "pointer-events-none"
           }`}
@@ -321,29 +338,29 @@ export function Header() {
               href="/"
               aria-label="Dollyva Home"
               onClick={(e) => handleMobileLinkClick(e, "/")}
-              className="flex h-16 w-16 items-center justify-center rounded-full"
+              className="flex h-16 w-16 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
             >
               <Image
                 src="/logo.jpg"
-                alt="Logo"
+                alt="Dollyva"
                 width={24}
                 height={24}
-                priority
                 className="h-7 w-7 object-contain"
               />
             </Link>
 
             <button
+              type="button"
               onClick={() => setIsMenuOpen(false)}
-              className="flex h-12 w-12 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 mr-2"
+              className="flex h-12 w-12 items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 mr-2"
               aria-label="Close menu"
             >
-              <X className="h-6 w-6" />
+              <X aria-hidden="true" className="h-6 w-6" />
             </button>
           </div>
 
           {/* Navigation Links in Center */}
-          <div className="flex flex-col flex-1 items-center justify-center gap-8 -mt-16">
+          <nav aria-label="Mobile navigation" className="flex flex-col flex-1 items-center justify-center gap-8 -mt-16">
             {[
               { label: "Meet the Team", href: "/about" },
               { label: "Services", href: "/services" },
@@ -353,7 +370,7 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleMobileLinkClick(e, item.href)}
-                className={`text-2xl font-semibold text-zinc-800 hover:text-zinc-900 transform ${
+                className={`rounded-lg px-3 py-1 text-2xl font-semibold text-zinc-800 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 transform ${
                   isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
                 }`}
                 style={{
@@ -389,7 +406,7 @@ export function Header() {
                 onClick={handleLetsTalkClick}
               />
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </>

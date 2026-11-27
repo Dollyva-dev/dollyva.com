@@ -5,6 +5,7 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Scene3DWrapper } from "@/components/layout/Scene3DWrapper";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -67,8 +68,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -77,8 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
-      style={{ backgroundColor: '#ffffff' }}
+      className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased bg-white`}
     >
       <head>
         <script
@@ -102,13 +100,19 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white overflow-x-clip" style={{ backgroundColor: '#ffffff' }}>
+      <body className="min-h-full flex flex-col bg-white overflow-x-clip">
         <Scene3DWrapper />
         <SmoothScroll>
           {/* Changed bg-zinc-50 to bg-transparent so the 3D scene is visible underneath */}
           <div id="top" className="flex min-h-full flex-col bg-transparent font-sans relative z-20 overflow-x-clip">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-zinc-950 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-zinc-950"
+            >
+              Skip to main content
+            </a>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1">{children}</main>
             <Footer />
           </div>
         </SmoothScroll>

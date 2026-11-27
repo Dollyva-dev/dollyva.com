@@ -24,7 +24,7 @@ export function WhyDollyvaSection() {
       const mm = gsap.matchMedia();
 
       // Setup animations only for viewports >= 1024px (desktop/tablet landscape)
-      mm.add("(min-width: 1024px)", () => {
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         // Clear any previous triggers for fast refresh
         ScrollTrigger.getAll().forEach(st => {
           if (st.vars.id === "why-dollyva-main") st.kill();
@@ -142,7 +142,7 @@ export function WhyDollyvaSection() {
       });
 
       // Mobile & Tablet scroll animations (< 1024px)
-      mm.add("(max-width: 1023px)", () => {
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
         const items = gsap.utils.toArray<HTMLElement>(".reason-item");
         items.forEach((item, index) => {
           gsap.fromTo(
@@ -176,12 +176,12 @@ export function WhyDollyvaSection() {
     <section ref={container} id="why-dollyva" className="relative w-full bg-transparent">
       
       {/* The sticky container that locks to the screen */}
-      <div className="relative h-auto lg:h-[100svh] w-full flex flex-col items-center justify-start sm:justify-center overflow-hidden [perspective:1000px] pt-4 pb-12 lg:py-0">
+      <div className="relative h-auto lg:h-[100svh] motion-reduce:lg:h-auto w-full flex flex-col items-center justify-start sm:justify-center overflow-hidden [perspective:1000px] pt-4 pb-12 lg:py-0 motion-reduce:lg:py-20">
         
         {/* Section Header */}
         <div 
           ref={headerWrapperRef} 
-          className="relative lg:absolute top-0 lg:top-12 left-0 lg:left-24 z-20 flex items-center justify-center lg:justify-start w-full lg:w-auto mb-8 lg:mb-0"
+          className="relative lg:absolute motion-reduce:lg:relative top-0 lg:top-12 motion-reduce:lg:top-0 left-0 lg:left-24 motion-reduce:lg:left-0 z-20 flex items-center justify-center lg:justify-start motion-reduce:lg:justify-center w-full lg:w-auto mb-8 lg:mb-0 motion-reduce:lg:mb-12"
         >
           <h2 className="text-5xl lg:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center text-center lg:text-left px-6 lg:px-0">
             Why Dollyva.
@@ -189,14 +189,15 @@ export function WhyDollyvaSection() {
         </div>
 
         {/* 3D Typographic Items */}
-        <div className="relative flex flex-col lg:flex-row w-full max-w-7xl items-stretch lg:items-center justify-start lg:justify-center gap-8 lg:gap-0 px-6">
+        <div className="relative flex flex-col lg:flex-row motion-reduce:lg:flex-col w-full max-w-7xl items-stretch lg:items-center justify-start lg:justify-center gap-8 lg:gap-0 motion-reduce:lg:gap-12 px-6">
           {reasons.map((title, index) => (
             <div
               key={title}
-              className="reason-item relative lg:absolute flex flex-col items-center text-center will-change-transform w-full mb-6 lg:mb-0"
+              className="reason-item relative lg:absolute motion-reduce:lg:relative flex flex-col items-center text-center will-change-transform w-full mb-6 lg:mb-0"
               style={{ transformStyle: "preserve-3d" }}
             >
               <div 
+                aria-hidden="true"
                 className="mb-2 lg:mb-8 text-4xl lg:text-6xl font-black pointer-events-none select-none flex"
               >
                 <span style={{ 
@@ -208,7 +209,7 @@ export function WhyDollyvaSection() {
                   color: "transparent"
                 }}>{index + 1}</span>
               </div>
-              <h3 className="text-3xl md:text-6xl lg:text-[8rem] font-black uppercase tracking-tighter text-zinc-950 leading-[0.85] text-balance">
+              <h3 className="text-3xl md:text-6xl lg:text-[8rem] motion-reduce:lg:text-6xl font-black uppercase tracking-tighter text-zinc-950 leading-[0.85] text-balance">
                 {title}
               </h3>
             </div>
@@ -216,8 +217,8 @@ export function WhyDollyvaSection() {
         </div>
 
         {/* Scroll Progress Indicator */}
-        <div className="hidden lg:flex absolute bottom-12 left-1/2 w-48 -translate-x-1/2 flex-col items-center gap-4 z-10">
-          <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+        <div aria-hidden="true" className="hidden lg:flex motion-reduce:hidden absolute bottom-12 left-1/2 w-48 -translate-x-1/2 flex-col items-center gap-4 z-10">
+          <span className="text-xs font-semibold uppercase tracking-widest text-zinc-600">
             Scroll to explore
           </span>
           <div className="h-[2px] w-full overflow-hidden rounded-full bg-zinc-200">

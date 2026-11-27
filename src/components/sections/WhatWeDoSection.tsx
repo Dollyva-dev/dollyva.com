@@ -4,33 +4,11 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { SERVICES } from "@/data/services";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const services = [
-  {
-    title: "Web Development",
-    desc: "We build fast, responsive, and scalable websites tailored to your business goals, ensuring a seamless experience across all devices.",
-  },
-  {
-    title: "Mobile App Development",
-    desc: "From concept to launch, we create intuitive and high-performance mobile applications that engage users and drive growth.",
-  },
-  {
-    title: "UI/UX Designing",
-    desc: "We design visually appealing and user-centered digital experiences that enhance usability, improve engagement, and strengthen your brand.",
-  },
-  {
-    title: "AI Solutions",
-    desc: "Leverage the power of artificial intelligence to automate processes, gain valuable insights, and create smarter digital products.",
-  },
-  {
-    title: "Social Media Management",
-    desc: "We help businesses grow their online presence through strategic content creation, audience engagement, and data-driven social media campaigns.",
-  }
-];
 
 export function WhatWeDoSection() {
   const container = useRef<HTMLDivElement>(null);
@@ -41,7 +19,7 @@ export function WhatWeDoSection() {
     const mm = gsap.matchMedia();
 
     // Setup animations only for viewports >= 1024px (desktop/tablet landscape)
-    mm.add("(min-width: 1024px)", () => {
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const panels = gsap.utils.toArray<HTMLElement>(".service-panel");
       
       // Clear any previous triggers for fast refresh
@@ -137,7 +115,7 @@ export function WhatWeDoSection() {
     });
 
     // Mobile & Tablet scroll animations (< 1024px)
-    mm.add("(max-width: 1023px)", () => {
+    mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
       const panels = gsap.utils.toArray<HTMLElement>(".service-panel");
       panels.forEach((panel, index) => {
         const content = panel.querySelector(".service-content");
@@ -171,13 +149,13 @@ export function WhatWeDoSection() {
     <section 
       ref={container} 
       id="what-we-do" 
-      className="relative w-full h-auto lg:h-[100svh] bg-transparent overflow-hidden text-zinc-950 flex flex-col lg:flex-row items-stretch pt-4 pb-12 lg:py-0"
+      className="relative w-full h-auto lg:h-[100svh] motion-reduce:lg:h-auto bg-transparent overflow-hidden text-zinc-950 flex flex-col lg:flex-row motion-reduce:lg:flex-col items-stretch pt-4 pb-12 lg:py-0 motion-reduce:lg:py-16"
     >
       
       {/* Section Header */}
       <div 
         ref={headerWrapperRef} 
-        className="relative lg:absolute top-0 lg:top-12 left-0 lg:left-24 z-20 flex items-center justify-center lg:justify-start w-full lg:w-auto mb-8 lg:mb-0"
+        className="relative lg:absolute motion-reduce:lg:relative top-0 lg:top-12 motion-reduce:lg:top-0 left-0 lg:left-24 motion-reduce:lg:left-0 z-20 flex items-center justify-center lg:justify-start motion-reduce:lg:justify-center w-full lg:w-auto mb-8 lg:mb-0 motion-reduce:lg:mb-10"
       >
         <h2 className="text-5xl lg:text-7xl font-semibold tracking-tighter text-zinc-900 origin-center text-center lg:text-left px-6 lg:px-0">
           What We Do.
@@ -186,19 +164,20 @@ export function WhatWeDoSection() {
 
       <div 
         ref={scrollWrapper} 
-        className="relative lg:absolute lg:inset-0 flex flex-col lg:flex-row h-auto lg:h-full w-full lg:w-[500vw] items-center lg:items-center z-10 gap-6 lg:gap-0 px-6 lg:px-0"
+        className="relative lg:absolute motion-reduce:lg:relative lg:inset-0 flex flex-col lg:flex-row motion-reduce:lg:flex-col h-auto lg:h-full motion-reduce:lg:h-auto w-full lg:w-max motion-reduce:lg:w-full items-center lg:items-center z-10 gap-6 lg:gap-0 motion-reduce:lg:gap-8 px-6 lg:px-0 motion-reduce:lg:px-6"
       >
-        {services.map((service, index) => (
+        {SERVICES.map((service, index) => (
           <div 
-            key={index} 
-            className="service-panel w-full lg:w-screen h-auto lg:h-full flex flex-col justify-center items-center px-0 lg:px-24 relative pt-0 lg:pt-[10vh]"
+            key={service.title} 
+            className="service-panel w-full lg:w-screen lg:shrink-0 motion-reduce:lg:w-full h-auto lg:h-full motion-reduce:lg:h-auto flex flex-col justify-center items-center px-0 lg:px-24 relative pt-0 lg:pt-[10vh] motion-reduce:lg:pt-0"
             style={{ perspective: "1200px" }}
           >
             {/* Glassmorphic Content Card */}
-            <div className="service-content w-full lg:w-[850px] h-auto lg:h-[500px] flex-none relative z-10 p-6 lg:p-16 rounded-[2rem] lg:rounded-[2.5rem] bg-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] backdrop-blur-xl border border-white/40 flex flex-col justify-center py-8 lg:py-0">
+            <div className="service-content w-full lg:w-[850px] h-auto lg:h-[500px] motion-reduce:lg:h-auto flex-none relative z-10 p-6 lg:p-16 rounded-[2rem] lg:rounded-[2.5rem] bg-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] backdrop-blur-xl border border-white/40 flex flex-col justify-center py-8 lg:py-0 motion-reduce:lg:py-12">
               
               {/* Huge Number - Half behind, half visible on the right */}
               <div 
+                aria-hidden="true"
                 className="service-number absolute top-1/2 -right-[5%] lg:-right-[20%] -translate-y-1/2 text-[120px] lg:text-[350px] font-black pointer-events-none select-none -z-10 flex"
               >
                 <span style={{ 
@@ -215,7 +194,7 @@ export function WhatWeDoSection() {
                 {service.title}
               </h3>
               <p className="relative z-20 text-base lg:text-2xl text-zinc-700 leading-relaxed max-w-2xl text-pretty font-medium line-clamp-4">
-                {service.desc}
+                {service.shortDesc}
               </p>
             </div>
           </div>

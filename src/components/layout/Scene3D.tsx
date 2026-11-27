@@ -67,7 +67,7 @@ function GlassRibbon({
     activeGeometryRef.current = geometry;
   }, [geometry]);
 
-  useFrame(({ mouse }, delta) => {
+  useFrame(({ pointer }, delta) => {
     if (!meshRef.current) return;
 
     // Fluid clock updates decoupled from local execution frame drops
@@ -86,12 +86,12 @@ function GlassRibbon({
     const scrollPulse = motion.velocity * 0.025;
 
     // Elastic momentum damping for smooth parallax reactions to the cursor
-    const targetZ = Math.sin(timeRef.current) * 0.05 + mouse.x * 0.08 + scrollTwist;
+    const targetZ = Math.sin(timeRef.current) * 0.05 + pointer.x * 0.08 + scrollTwist;
     const targetY = Math.sin(timeRef.current * 0.8) * 0.12 + scrollLift + scrollPulse;
     const targetX = Math.sin(timeRef.current * 0.35 + index * 0.6 + easedScroll * 4.0) * 0.22 + scrollOffset * 0.35;
 
     meshRef.current.rotation.z = THREE.MathUtils.damp(meshRef.current.rotation.z, targetZ, 4.4, dt);
-    meshRef.current.rotation.x = THREE.MathUtils.damp(meshRef.current.rotation.x, mouse.y * 0.03 + scrollOffset * 0.12, 4.0, dt);
+    meshRef.current.rotation.x = THREE.MathUtils.damp(meshRef.current.rotation.x, pointer.y * 0.03 + scrollOffset * 0.12, 4.0, dt);
     meshRef.current.rotation.y = THREE.MathUtils.damp(meshRef.current.rotation.y, scrollOffset * 0.2, 4.0, dt);
     meshRef.current.position.x = THREE.MathUtils.damp(meshRef.current.position.x, targetX, 4.8, dt);
     meshRef.current.position.y = THREE.MathUtils.damp(meshRef.current.position.y, targetY, 4.8, dt);
@@ -179,6 +179,11 @@ export function Scene3D() {
         camera={{ position: [0, 0, 10], fov: 42 }} 
         dpr={[1, 2]}
         gl={{ alpha: false, antialias: true }}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener("webglcontextlost", (event) => {
+            event.preventDefault();
+          });
+        }}
       >
         {/* CRITICAL FOR TRANSMISSION: Provides an interior background layer inside the canvas for glass shaders to warp */}
         <color attach="background" args={["#ffffff"]} />

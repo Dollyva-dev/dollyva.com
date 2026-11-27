@@ -16,7 +16,12 @@ export function LoadingScreen() {
   const lenis = useLenis();
   const lenisRef = useRef(lenis);
   const [isDone, setIsDone] = useState(false);
-  const [customText, setCustomText] = useState<string | null>(null);
+  const [customText, setCustomText] = useState<string | null>(() => {
+    if (typeof window !== "undefined" && !isFirstLoad && window.location.hash === "#contact") {
+      return "GET IN TOUCH";
+    }
+    return null;
+  });
   const [runId, setRunId] = useState(0);
 
   useEffect(() => {
@@ -46,11 +51,6 @@ export function LoadingScreen() {
       }
     }
 
-    // Check initial hash for cross-page hash navigations (only matters if we didn't just strip it)
-    if (typeof window !== 'undefined' && window.location.hash === '#contact') {
-      setCustomText('GET IN TOUCH');
-    }
-
     const handleTrigger = (e: Event) => {
       const customEvent = e as CustomEvent;
       if (customEvent.detail) {
@@ -66,6 +66,46 @@ export function LoadingScreen() {
   }, []);
 
   useEffect(() => {
+    const scrollToHashTarget = (keepLocked = false) => {
+      if (!window.location.hash) return;
+      const el = document.querySelector(window.location.hash);
+      if (!el) return;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "";
+      const pinSpacer = el.parentElement?.classList.contains("pin-spacer")
+        ? el.parentElement
+        : null;
+      const targetTop = pinSpacer
+        ? pinSpacer.getBoundingClientRect().top +
+          window.scrollY +
+          Math.max(0, pinSpacer.offsetHeight - window.innerHeight)
+        : el.getBoundingClientRect().top + window.scrollY;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetTop, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top: targetTop, behavior: "auto" });
+      }
+      if (keepLocked) {
+        document.body.style.overflow = prevOverflow;
+      }
+    };
+
+    // Respect OS reduced-motion preference: skip splash delay immediately
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const rafId = requestAnimationFrame(() => {
+        document.body.style.overflow = "";
+        scrollToHashTarget(false);
+        const headerLogo = document.getElementById("header-logo");
+        if (headerLogo) {
+          gsap.set(headerLogo, { opacity: 1 });
+        }
+        window.dispatchEvent(new CustomEvent("app-loaded"));
+        window.dispatchEvent(new CustomEvent("logo-arrived"));
+        setIsDone(true);
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+
     // Prevent scrolling while loading
     document.body.style.overflow = "hidden";
 
@@ -94,30 +134,6 @@ export function LoadingScreen() {
       scale: 1,
       opacity: 1
     });
-
-    const scrollToHashTarget = (keepLocked = false) => {
-      if (!window.location.hash) return;
-      const el = document.querySelector(window.location.hash);
-      if (!el) return;
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "";
-      const pinSpacer = el.parentElement?.classList.contains("pin-spacer")
-        ? el.parentElement
-        : null;
-      const targetTop = pinSpacer
-        ? pinSpacer.getBoundingClientRect().top +
-          window.scrollY +
-          Math.max(0, pinSpacer.offsetHeight - window.innerHeight)
-        : el.getBoundingClientRect().top + window.scrollY;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(targetTop, { immediate: true, force: true });
-      } else {
-        window.scrollTo({ top: targetTop, behavior: "auto" });
-      }
-      if (keepLocked) {
-        document.body.style.overflow = prevOverflow;
-      }
-    };
 
     // Fallback: Force complete loading after 6 seconds to ensure the site is never stuck
     const fallbackTimeout = setTimeout(() => {
@@ -246,6 +262,7 @@ export function LoadingScreen() {
   return (
     <div
       ref={container}
+      aria-hidden="true"
       className="fixed inset-0 z-[100] bg-zinc-50 pointer-events-none"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { AnimatedButton } from "@/components/ui/AnimatedButton";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -58,21 +57,36 @@ export function AboutUsSection() {
         if (st.vars.id && st.vars.id.startsWith("about-")) st.kill();
       });
 
-      // Hero Load Animation
-      const tlHero = gsap.timeline({ paused: true });
-      tlHero.fromTo(
-        ".about-hero-title",
-        { y: "60%", opacity: 0, skewY: 1.5 },
-        { y: "0%", opacity: 1, skewY: 0, duration: 1.2, ease: "power4.out", stagger: 0.15 }
-      ).fromTo(
-        ".about-hero-desc",
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
-        "-=0.8"
-      );
+      // Hero Load Animation (skipped under reduced motion)
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tlHero = gsap.timeline({ paused: true });
+        tlHero.fromTo(
+          ".about-hero-title",
+          { y: "60%", opacity: 0, skewY: 1.5 },
+          { y: "0%", opacity: 1, skewY: 0, duration: 1.2, ease: "power4.out", stagger: 0.15 }
+        ).fromTo(
+          ".about-hero-desc",
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
+          "-=0.8"
+        );
+
+        const handleAppLoaded = () => {
+          tlHero.play();
+        };
+        window.addEventListener("app-loaded", handleAppLoaded);
+
+        return () => {
+          window.removeEventListener("app-loaded", handleAppLoaded);
+        };
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set([".about-hero-desc", ".content-header", ".content-text"], { opacity: 1, y: 0 });
+      });
 
       // Desktop-only scroll animations (>= 1024px)
-      mm.add("(min-width: 1024px)", () => {
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         if (heroHeadingRef.current) {
           gsap.fromTo(
             heroHeadingRef.current,
@@ -94,7 +108,7 @@ export function AboutUsSection() {
 
         // Timeline Item Animations
         const storyItems = gsap.utils.toArray<HTMLElement>(".story-item");
-        storyItems.forEach((item) => {
+        storyItems.forEach((item, index) => {
           const q = gsap.utils.selector(item);
           const timelineNode = q(".timeline-node");
           const timelineLine = q(".timeline-line");
@@ -108,20 +122,23 @@ export function AboutUsSection() {
               start: "top 65%",
               end: "bottom 35%",
               toggleActions: "play reverse play reverse",
-              id: `about-story-item-${item.id}`,
+              id: `about-story-item-${index}`,
             },
           });
 
-          tlItem.to(numberLabel, { color: "#18181b", scale: 1.1, duration: 0.4, ease: "power2.out" }, 0)
+          tlItem.to(numberLabel, { scale: 1.1, duration: 0.4, ease: "power2.out" }, 0)
             .to(contentHeader, { color: "#09090b", y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
             .to(contentText, { color: "#27272a", opacity: 1, duration: 0.5, ease: "power2.out" }, 0.1)
-            .to(timelineNode, { scale: 1.4, backgroundColor: "#09090b", borderColor: "#09090b", duration: 0.4, ease: "power2.out" }, 0)
-            .to(timelineLine, { scaleY: 1, backgroundColor: "#09090b", duration: 0.6, ease: "power2.out" }, 0);
+            .to(timelineNode, { scale: 1.4, backgroundColor: "#09090b", borderColor: "#09090b", duration: 0.4, ease: "power2.out" }, 0);
+
+          if (timelineLine.length > 0) {
+            tlItem.to(timelineLine, { scaleY: 1, backgroundColor: "#09090b", duration: 0.6, ease: "power2.out" }, 0);
+          }
         });
       });
 
       // Mobile & Tablet scroll animations (< 1024px)
-      mm.add("(max-width: 1023px)", () => {
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
         const storyItems = gsap.utils.toArray<HTMLElement>(".story-item");
         storyItems.forEach((item, index) => {
           gsap.fromTo(
@@ -143,13 +160,7 @@ export function AboutUsSection() {
         });
       });
 
-      const handleAppLoaded = () => {
-        tlHero.play();
-      };
-      window.addEventListener("app-loaded", handleAppLoaded);
-
       return () => {
-        window.removeEventListener("app-loaded", handleAppLoaded);
         mm.revert();
       };
     },
@@ -176,7 +187,7 @@ export function AboutUsSection() {
             </h1>
           </div>
 
-          <div className="about-hero-desc mt-6 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start opacity-0">
+          <div className="about-hero-desc mt-6 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start opacity-0 motion-reduce:opacity-100">
             <div className="lg:col-span-8">
               <p className="text-xl sm:text-2xl font-medium leading-relaxed text-zinc-800 text-pretty">
                 Dollyva is a digital solutions company focused on helping businesses transform
@@ -186,7 +197,7 @@ export function AboutUsSection() {
               </p>
             </div>
             <div className="lg:col-span-4 lg:pt-2">
-              <p className="text-base text-zinc-500 leading-relaxed border-l border-zinc-200 pl-6 text-pretty">
+              <p className="text-base text-zinc-600 leading-relaxed border-l border-zinc-200 pl-6 text-pretty">
                 From websites and mobile applications to AI-powered solutions and digital branding,
                 we help businesses navigate the digital world with confidence.
               </p>
@@ -200,13 +211,13 @@ export function AboutUsSection() {
             
             {/* Sticky Left Sidebar */}
             <div className="lg:col-span-4 lg:sticky lg:top-32 self-start mb-8 lg:mb-0 text-center lg:text-left flex flex-col items-center lg:items-start">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">
                 THE NARRATIVE
-              </h2>
-              <h3 className="text-4xl md:text-5xl font-semibold tracking-tighter text-zinc-950">
+              </p>
+              <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter text-zinc-950">
                 Our Story.
-              </h3>
-              <p className="mt-4 text-base text-zinc-500 leading-relaxed max-w-sm text-center lg:text-left text-pretty">
+              </h2>
+              <p className="mt-4 text-base text-zinc-600 leading-relaxed max-w-sm text-center lg:text-left text-pretty">
                 How a dedicated gaming squad evolved into a team of creators, engineers, and digital innovators.
               </p>
             </div>
@@ -215,7 +226,7 @@ export function AboutUsSection() {
             <div className="lg:col-span-8 flex flex-col relative pl-8 sm:pl-16">
               
               {/* Vertical Timeline Line */}
-              <div className="absolute left-[9px] sm:left-[25px] top-4 bottom-4 w-[2px] bg-zinc-200 lg:bg-zinc-100 z-0" />
+              <div aria-hidden="true" className="absolute left-[9px] sm:left-[25px] top-4 bottom-4 w-[2px] bg-zinc-200 lg:bg-zinc-100 z-0" />
 
               {storySteps.map((step, index) => (
                 <div
@@ -223,8 +234,8 @@ export function AboutUsSection() {
                   className="story-item relative mb-8 lg:mb-32 last:mb-0 flex flex-col items-start z-10"
                 >
                   {/* Timeline Node */}
-                  <div className="absolute -left-[31px] sm:-left-[47px] top-1 flex flex-col items-center">
-                    <div className="timeline-node w-5 h-5 rounded-full bg-zinc-950 border-2 border-zinc-950 lg:bg-zinc-100 lg:border-zinc-200 z-10 transition-transform duration-300" />
+                  <div aria-hidden="true" className="absolute -left-[31px] sm:-left-[47px] top-2.5 flex flex-col items-center">
+                    <div className="timeline-node w-5 h-5 rounded-full bg-zinc-950 border-2 border-zinc-950 lg:bg-zinc-100 lg:border-zinc-300 z-10 transition-transform duration-300" />
                     {index < storySteps.length - 1 && (
                       <div className="timeline-line w-[2px] h-20 bg-zinc-100 origin-top transform-gpu scale-y-0 hidden lg:block" />
                     )}
@@ -232,19 +243,37 @@ export function AboutUsSection() {
 
                   {/* Step Header */}
                   <div className="flex items-center gap-4 mb-3 sm:mb-4 select-none">
-                    <span className="number-label text-base font-bold text-zinc-900 lg:text-zinc-400 font-mono transition-colors duration-300">
-                      {step.number}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                    <div
+                      aria-hidden="true"
+                      className="number-label text-3xl sm:text-4xl font-black tracking-tighter leading-none pointer-events-none select-none flex origin-left"
+                    >
+                      <span
+                        style={{
+                          WebkitTextStroke: "2px rgba(161, 161, 170, 0.3)",
+                          color: "transparent",
+                        }}
+                      >
+                        {step.number[0]}
+                      </span>
+                      <span
+                        style={{
+                          WebkitTextStroke: "2px rgba(113, 113, 122, 0.8)",
+                          color: "transparent",
+                        }}
+                      >
+                        {step.number[1]}
+                      </span>
+                    </div>
+                    <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                       &mdash; {step.phase}
                     </span>
                   </div>
 
                   {/* Content */}
-                  <h4 className="content-header text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950 lg:text-zinc-300 opacity-100 lg:opacity-60 transition-all duration-300 mb-4 sm:mb-6 text-balance">
+                  <h3 className="content-header text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950 lg:text-zinc-500 opacity-100 lg:opacity-80 motion-reduce:lg:text-zinc-950 motion-reduce:lg:opacity-100 transition-all duration-300 mb-4 sm:mb-6 text-balance">
                     {step.title}
-                  </h4>
-                  <p className="content-text text-base sm:text-lg text-zinc-800 lg:text-zinc-400 opacity-100 lg:opacity-40 transition-all duration-300 leading-relaxed text-pretty max-w-2xl font-medium">
+                  </h3>
+                  <p className="content-text text-base sm:text-lg text-zinc-800 lg:text-zinc-600 opacity-100 lg:opacity-75 motion-reduce:lg:text-zinc-700 motion-reduce:lg:opacity-100 transition-all duration-300 leading-relaxed text-pretty max-w-2xl font-medium">
                     {step.desc}
                   </p>
                 </div>

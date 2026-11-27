@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Dollyva",
@@ -15,7 +14,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-base sm:text-lg text-zinc-600">
-            Welcome to Dollyva ("Company", "we", "our", or "us"). This Privacy
+            Welcome to Dollyva (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;). This Privacy
             Policy explains how we collect, use, and protect information when you
             visit our website at dollyva.com.
           </p>
@@ -126,7 +125,7 @@ export default function PrivacyPolicyPage() {
           <section className="rounded-[2rem] border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.35)]">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-600">
                   Contact
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold text-zinc-900">10. Contact us</h2>
@@ -135,7 +134,7 @@ export default function PrivacyPolicyPage() {
                 </p>
               </div>
               <a
-                className="inline-flex items-center justify-center rounded-full border border-zinc-900 px-5 py-2 text-sm font-semibold uppercase tracking-wider text-zinc-900 transition-colors hover:bg-zinc-900 hover:text-white"
+                className="inline-flex items-center justify-center rounded-full border border-zinc-900 px-5 py-2 text-sm font-semibold uppercase tracking-wider text-zinc-900 transition-colors hover:bg-zinc-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
                 href="mailto:info@dollyva.com"
               >
                 Email us
@@ -143,20 +142,20 @@ export default function PrivacyPolicyPage() {
             </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-3 text-sm text-zinc-700">
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">Company</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-600">Company</p>
                 <p className="mt-1 font-medium text-zinc-900">Dollyva</p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">Email</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-600">Email</p>
                 <a
-                  className="mt-1 inline-flex font-medium text-zinc-900 underline-offset-4 hover:underline"
+                  className="mt-1 inline-flex rounded font-medium text-zinc-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
                   href="mailto:info@dollyva.com"
                 >
                   info@dollyva.com
                 </a>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">Location</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-600">Location</p>
                 <p className="mt-1 font-medium text-zinc-900">Sri Lanka</p>
               </div>
             </div>

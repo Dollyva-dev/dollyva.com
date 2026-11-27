@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | Dollyva",
@@ -94,8 +93,8 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2 className="text-xl font-semibold text-zinc-900">7. Disclaimer</h2>
             <p className="mt-3 leading-relaxed">
-              The website and its content are provided on an "as is" and "as
-              available" basis without warranties of any kind, whether express
+              The website and its content are provided on an &ldquo;as is&rdquo; and &ldquo;as
+              available&rdquo; basis without warranties of any kind, whether express
               or implied.
             </p>
             <p className="mt-3 leading-relaxed">
@@ -143,7 +142,7 @@ export default function TermsAndConditionsPage() {
           <section className="rounded-[2rem] border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.35)]">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-600">
                   Contact
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold text-zinc-900">12. Contact information</h2>
@@ -152,7 +151,7 @@ export default function TermsAndConditionsPage() {
                 </p>
               </div>
               <a
-                className="inline-flex items-center justify-center rounded-full border border-zinc-900 px-5 py-2 text-sm font-semibold uppercase tracking-wider text-zinc-900 transition-colors hover:bg-zinc-900 hover:text-white"
+                className="inline-flex items-center justify-center rounded-full border border-zinc-900 px-5 py-2 text-sm font-semibold uppercase tracking-wider text-zinc-900 transition-colors hover:bg-zinc-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
                 href="mailto:info@dollyva.com"
               >
                 Email us
@@ -160,20 +159,20 @@ export default function TermsAndConditionsPage() {
             </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-3 text-sm text-zinc-700">
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">Company</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-600">Company</p>
                 <p className="mt-1 font-medium text-zinc-900">Dollyva</p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">Email</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-600">Email</p>
                 <a
-                  className="mt-1 inline-flex font-medium text-zinc-900 underline-offset-4 hover:underline"
+                  className="mt-1 inline-flex rounded font-medium text-zinc-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
                   href="mailto:info@dollyva.com"
                 >
                   info@dollyva.com
                 </a>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">Location</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-600">Location</p>
                 <p className="mt-1 font-medium text-zinc-900">Sri Lanka</p>
               </div>
             </div>

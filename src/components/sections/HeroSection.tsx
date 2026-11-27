@@ -9,35 +9,41 @@ export function HeroSection() {
 
   useGSAP(
     () => {
-      // Pause timeline initially
-      const tl = gsap.timeline({ 
-        defaults: { ease: "power4.out" },
-        paused: true
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Pause timeline initially
+        const tl = gsap.timeline({ 
+          defaults: { ease: "power4.out" },
+          paused: true
+        });
+
+        tl.fromTo(
+          ".hero-text",
+          { y: "110%", skewY: 2 },
+          { y: "0%", skewY: 0, duration: 1.2, stagger: 0.15 },
+          "+=0.2" // Slight delay on initial load
+        ).fromTo(
+          ".hero-desc",
+          { y: 15, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8 },
+          "-=0.8"
+        );
+
+        // Play when loading is done
+        const handleAppLoaded = () => {
+          tl.play();
+        };
+        
+        window.addEventListener("app-loaded", handleAppLoaded);
+        
+        // Cleanup
+        return () => {
+          window.removeEventListener("app-loaded", handleAppLoaded);
+        };
       });
 
-      tl.fromTo(
-        ".hero-text",
-        { y: "110%", skewY: 2 },
-        { y: "0%", skewY: 0, duration: 1.2, stagger: 0.15 },
-        "+=0.2" // Slight delay on initial load
-      ).fromTo(
-        ".hero-desc",
-        { y: 15, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 },
-        "-=0.8"
-      );
-
-      // Play when loading is done
-      const handleAppLoaded = () => {
-        tl.play();
-      };
-      
-      window.addEventListener("app-loaded", handleAppLoaded);
-      
-      // Cleanup
-      return () => {
-        window.removeEventListener("app-loaded", handleAppLoaded);
-      };
+      return () => mm.revert();
     },
     { scope: container }
   );
@@ -57,7 +63,7 @@ export function HeroSection() {
           </div>
           <div className="overflow-hidden pb-2">
             {/* The italic serif cut breaks up the blocky sans-serif for that premium editorial feel */}
-            <span className="hero-text block leading-[0.85] text-zinc-400 italic font-serif">better than</span>
+            <span className="hero-text block leading-[0.85] text-zinc-500 italic font-serif">better than</span>
           </div>
           <div className="overflow-hidden pb-2">
             <span className="hero-text block leading-[0.90]">ordinary.</span>

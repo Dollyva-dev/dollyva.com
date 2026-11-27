@@ -31,11 +31,16 @@ export function AnimatedButton({
 
   const content = (
     <>
+      <span className="sr-only">{text}</span>
+
       {/* Background Wipe: Scales up from the bottom */}
-      <div className={`absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 ${wipeClass} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100`}></div>
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 ${wipeClass} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100`}
+      ></div>
 
       {/* Text Container */}
-      <span className="relative z-10 flex overflow-hidden">
+      <span aria-hidden="true" className="relative z-10 flex overflow-hidden">
         {letters.map((letter, i) => (
           <span key={i} className="relative inline-block">
             {/* Original text - Pushed out the top */}
@@ -59,7 +64,7 @@ export function AnimatedButton({
     </>
   );
 
-  const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent ${
+  const baseClasses = `group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold transition-all border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 ${
     disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : "hover:border-zinc-950 focus-visible:border-zinc-950"
   } ${className}`;
 

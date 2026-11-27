@@ -9,12 +9,13 @@ function FooterAnimatedLink({ link, index }: { link: { label: string; href: stri
   return (
     <Link 
       href={link.href} 
-      className="group flex items-center gap-3 text-sm sm:text-base lg:text-lg 2xl:text-2xl font-medium text-zinc-900"
+      className="group flex items-center gap-3 rounded-md text-sm sm:text-base lg:text-lg 2xl:text-2xl font-medium text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950"
     >
-      <span className="text-[10px] sm:text-xs lg:text-sm font-mono text-zinc-300 transition-colors group-hover:text-zinc-900">
+      <span className="sr-only">{link.label}</span>
+      <span aria-hidden="true" className="text-[10px] sm:text-xs lg:text-sm font-mono text-zinc-500 transition-colors group-hover:text-zinc-950">
         0{index + 1}
       </span>
-      <span className="relative flex overflow-hidden">
+      <span aria-hidden="true" className="relative flex overflow-hidden">
         {letters.map((letter, i) => (
           <span key={i} className="relative inline-block whitespace-pre">
             <span
@@ -24,7 +25,7 @@ function FooterAnimatedLink({ link, index }: { link: { label: string; href: stri
               {letter}
             </span>
             <span
-              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-500 italic"
+              className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 text-zinc-600 italic"
               style={{ transitionDelay: `${i * 0.015}s` }}
             >
               {letter}
@@ -49,7 +50,7 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-[1600px] 2xl:max-w-[1920px] flex-col items-center justify-between gap-6 px-6 sm:px-10 lg:flex-row lg:items-center lg:px-16 2xl:px-24">
         <h2 className="text-3xl font-medium tracking-tighter text-zinc-950 sm:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl text-center lg:text-left">
           Let&apos;s build something <br />
-          <span className="font-serif italic text-zinc-400">extraordinary.</span>
+          <span className="font-serif italic text-zinc-500">extraordinary.</span>
         </h2>
         <AnimatedButton
           href="/#contact"
@@ -63,10 +64,10 @@ export function Footer() {
         
         {/* Left column: Uncommon Navigation Links with Rolling Hover Effect */}
         <div className="flex w-full flex-col gap-3 items-center lg:w-1/3 lg:items-start lg:gap-4 2xl:gap-6">
-          <p className="text-[11px] lg:text-xs 2xl:text-sm font-semibold uppercase tracking-widest text-zinc-400">
+          <p className="text-[11px] lg:text-xs 2xl:text-sm font-semibold uppercase tracking-widest text-zinc-500">
             Menu
           </p>
-          <nav className="flex flex-col gap-2 items-center lg:items-start lg:gap-2.5 2xl:gap-3.5">
+          <nav aria-label="Footer navigation" className="flex flex-col gap-2 items-center lg:items-start lg:gap-2.5 2xl:gap-3.5">
             {[
               { label: "Meet the team", href: "/about" },
               { label: "Services", href: "/services" },
@@ -79,39 +80,44 @@ export function Footer() {
         </div>
 
         {/* Center column: Enlarged, Bare Interactive Logo */}
-        <div 
-          onClick={scrollToTop}
-          className="group flex cursor-pointer flex-col items-center gap-3 lg:w-1/3"
-        >
-          <div className="relative flex h-24 w-24 items-center justify-center transition-transform duration-500 group-hover:scale-105 sm:h-32 sm:w-32 lg:h-36 lg:w-36 2xl:h-48 2xl:w-48">
-            <Image 
-              src="/logo.jpg" 
-              alt="Logo" 
-              fill 
-              sizes="(min-width: 1536px) 192px, (min-width: 1024px) 144px, 128px"
-              className="object-contain"
-              priority
-            />
-          </div>
+        <div className="flex justify-center lg:w-1/3">
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll back to top"
+            className="group flex cursor-pointer flex-col items-center gap-3 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950"
+          >
+            <div className="relative flex h-24 w-24 items-center justify-center transition-transform duration-500 group-hover:scale-105 sm:h-32 sm:w-32 lg:h-36 lg:w-36 2xl:h-48 2xl:w-48">
+              <Image 
+                src="/logo.jpg" 
+                alt="Dollyva" 
+                fill 
+                sizes="(min-width: 1536px) 192px, (min-width: 1024px) 144px, 128px"
+                className="object-contain"
+              />
+            </div>
+          </button>
         </div>
 
         {/* Right column: Info & Legal */}
         <div className="flex w-full flex-col gap-5 items-center lg:w-1/3 lg:items-end lg:text-right lg:gap-6 2xl:gap-8">
           <div className="flex flex-col gap-2 items-center lg:items-end text-center lg:text-right lg:gap-2.5 2xl:gap-3.5">
-            <p className="text-[11px] lg:text-xs 2xl:text-sm font-semibold uppercase tracking-widest text-zinc-400">
+            <p className="text-[11px] lg:text-xs 2xl:text-sm font-semibold uppercase tracking-widest text-zinc-500">
               Connect
             </p>
             <div className="flex gap-2 justify-center lg:justify-end 2xl:gap-3">
               <a 
                 href="https://www.instagram.com/dollyva.team/" 
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Follow Dollyva on Instagram"
-                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
+                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
                 {/* Background Wipe */}
-                <div className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
+                <div aria-hidden="true" className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
                 
                 {/* Icon Container */}
-                <div className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
+                <div aria-hidden="true" className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
                   <svg className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -127,14 +133,16 @@ export function Footer() {
 
               <a 
                 href="https://www.linkedin.com/company/dollyva" 
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Connect with Dollyva on LinkedIn"
-                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
+                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
                 {/* Background Wipe */}
-                <div className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
+                <div aria-hidden="true" className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
                 
                 {/* Icon Container */}
-                <div className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
+                <div aria-hidden="true" className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
                   <svg className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                     <rect x="2" y="9" width="4" height="12"></rect>
@@ -150,14 +158,16 @@ export function Footer() {
 
               <a 
                 href="https://www.facebook.com/profile.php?id=61590359254322" 
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Like Dollyva on Facebook"
-                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
+                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
                 {/* Background Wipe */}
-                <div className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
+                <div aria-hidden="true" className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
                 
                 {/* Icon Container */}
-                <div className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
+                <div aria-hidden="true" className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
                   <svg className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                   </svg>
@@ -170,13 +180,13 @@ export function Footer() {
               <a 
                 href="mailto:info@dollyva.com" 
                 aria-label="Send an email to Dollyva"
-                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950"
+                className="group relative overflow-hidden flex h-10 w-10 lg:h-11 lg:w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-full border border-zinc-200 transition-colors duration-500 hover:border-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
                 {/* Background Wipe */}
-                <div className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
+                <div aria-hidden="true" className="absolute inset-0 z-0 h-full w-full origin-bottom scale-y-0 bg-zinc-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 rounded-full" />
                 
                 {/* Icon Container */}
-                <div className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
+                <div aria-hidden="true" className="relative z-10 h-4 w-4 lg:h-5 lg:w-5 2xl:h-6 2xl:w-6 overflow-hidden flex items-center justify-center">
                   <svg className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
@@ -191,12 +201,12 @@ export function Footer() {
           </div>
           
           <div className="mt-auto flex flex-col gap-2.5 items-center lg:items-end text-center lg:text-right 2xl:gap-3.5">
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs lg:text-[13px] 2xl:text-sm font-medium text-zinc-500 justify-center lg:justify-end">
-              <Link href="/privacy-policy" className="transition-colors hover:text-zinc-900">Privacy Policy</Link>
-              <span className="text-zinc-300 hidden lg:inline">•</span>
-              <Link href="/terms-and-conditions" className="transition-colors hover:text-zinc-900">Terms and Conditions</Link>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs lg:text-[13px] 2xl:text-sm font-medium text-zinc-600 justify-center lg:justify-end">
+              <Link href="/privacy-policy" className="rounded transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950">Privacy Policy</Link>
+              <span aria-hidden="true" className="text-zinc-400 hidden lg:inline">•</span>
+              <Link href="/terms-and-conditions" className="rounded transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950">Terms and Conditions</Link>
             </div>
-            <p className="text-xs lg:text-[13px] 2xl:text-sm text-zinc-400 font-medium">
+            <p className="text-xs lg:text-[13px] 2xl:text-sm text-zinc-500 font-medium">
               &copy; {new Date().getFullYear()} Dollyva. All rights reserved.
             </p>
           </div>
